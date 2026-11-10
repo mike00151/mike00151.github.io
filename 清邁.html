@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清邁天燈節 2026</title>
+<meta name="description" content="2026/11/20–11/25 清邁六天五夜：每日主行程、吃什麼、附近備案、古城小地圖，點了直接開 Google 地圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --surface-2:#f1ebe0; --ink:#1f1a14; --ink-2:#5b5247; --ink-3:#8a7f72;
+  --line:#e4dccd; --accent:#b8621b; --accent-ink:#8a4510; --accent-soft:#f6e5d2;
+  --night:#1c2340; --night-2:#2c3560; --gold:#e9b44c; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --c-temple:#7c3aed; --c-food:#c2410c; --c-dine:#9f1239; --c-cafe:#7a5230; --c-bar:#1e40af; --c-relax:#0f766e; --c-market:#be185d; --c-sight:#15803d;
+  --shadow:0 1px 2px rgba(40,30,15,.06),0 4px 16px rgba(40,30,15,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161f; --surface:#1c1f2b; --surface-2:#242838; --ink:#eee8de; --ink-2:#b9b0a3; --ink-3:#8b8478;
+    --line:#2f3446; --accent:#f0a35a; --accent-ink:#f6bd84; --accent-soft:#3a2c1f; --night:#0e1120; --night-2:#1a2040;
+    --bad:#f87171; --bad-soft:#3b1414;
+    --c-temple:#a78bfa; --c-food:#fb923c; --c-dine:#fb7185; --c-cafe:#d6a77a; --c-bar:#60a5fa; --c-relax:#2dd4bf; --c-market:#f472b6; --c-sight:#4ade80;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161f; --surface:#1c1f2b; --surface-2:#242838; --ink:#eee8de; --ink-2:#b9b0a3; --ink-3:#8b8478;
+  --line:#2f3446; --accent:#f0a35a; --accent-ink:#f6bd84; --accent-soft:#3a2c1f; --night:#0e1120; --night-2:#1a2040;
+  --bad:#f87171; --bad-soft:#3b1414;
+  --c-temple:#a78bfa; --c-food:#fb923c; --c-dine:#fb7185; --c-cafe:#d6a77a; --c-bar:#60a5fa; --c-relax:#2dd4bf; --c-market:#f472b6; --c-sight:#4ade80;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+button{font:inherit}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--night);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,32,.2),rgba(14,17,32,.85))}
+.hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:36px}
+.hero h1{font:700 clamp(30px,6vw,52px)/1.15 "Noto Serif TC",serif;margin:0 0 8px;letter-spacing:.02em}
+.hero p{margin:0;color:#f3e7cf;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:26px}
+.kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:12px;padding:10px 14px}
+.kpi b{display:block;font-size:13px;color:var(--gold);font-weight:500}
+.kpi span{font-size:15px}
+.theme-btn{position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+
+/* nav */
+.daynav{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.daynav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.daynav .wrap::-webkit-scrollbar{display:none}
+.daynav a{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.daynav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.daynav a.hot{border-color:var(--gold)}
+
+.alerts{margin:28px auto 8px;display:grid;gap:10px}
+.alert{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);font-size:15px}
+.alert.bad{border-left-color:var(--bad)}
+.alert .ic{font-size:18px;line-height:1.4}
+.alert b{color:var(--accent-ink)}
+.alert a{color:var(--accent-ink)}
+
+h2.sec{font:700 24px/1.3 "Noto Serif TC",serif;margin:44px 0 6px;scroll-margin-top:64px}
+.lead{color:var(--ink-3);font-size:14px;margin:0 0 14px}
+h3{font-size:17px;margin:22px 0 10px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.card h4{margin:0 0 8px;font-size:16px}
+table.fl{width:100%;border-collapse:collapse;font-size:14px}
+table.fl td{padding:7px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+table.fl td:first-child{color:var(--ink-3);white-space:nowrap;width:78px}
+.muted{color:var(--ink-3);font-size:13px}
+
+/* map */
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mapctl{padding:10px 0 8px;display:grid;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+#map{height:clamp(340px,58vh,600px);background:#e8e8e5}
+#mapInfo{padding:12px 14px;border-top:1px solid var(--line);min-height:70px;font-size:14px}
+#mapInfo.on{background:var(--accent-soft)}
+.mi-h{display:flex;gap:8px;align-items:center;font-size:15.5px;line-height:1.35}
+.mi-m{font-size:13px;color:var(--ink-2);margin-top:4px}
+.mi-d{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.mi-d a{color:var(--accent-ink)}
+.num{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700}
+.pin-num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12.5px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin-hotel{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e9b44c;border:2px solid #fff;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.oldcity{display:inline-block;font:700 12px "Noto Sans TC",sans-serif;color:#8a4510;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.mapctlbtn{background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:8px;padding:5px 9px;font:600 13px "Noto Sans TC",sans-serif;color:#222;cursor:pointer}
+.maplegend{padding:8px 14px 12px;font-size:12.5px;color:var(--ink-3);display:flex;gap:6px 14px;flex-wrap:wrap;border-top:1px solid var(--line)}
+
+/* route */
+.route{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 4px;box-shadow:var(--shadow)}
+.route-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.route-h h3{margin:0}
+.ghost{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.leg{border-top:1px dashed var(--line);padding:10px 0}
+.leg-top{display:flex;gap:8px;align-items:center;font-size:14.5px;line-height:1.4}
+.mode{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.mode.walk{background:#dcfce7;color:#166534}.mode.car{background:#dbeafe;color:#1e40af}
+.stops{font-size:13px;color:var(--ink-2);margin:5px 0 6px;line-height:1.7}
+.stops i{font-style:normal;color:var(--ink-3);margin:0 4px}
+.leg-bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gobtn{background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:8px;padding:6px 12px;white-space:nowrap}
+.tl a.go{border:0;margin-left:2px;text-decoration:none}
+
+/* day */
+.day{scroll-margin-top:64px;margin-top:52px}
+.day-head{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--night-2);color:#fff;min-height:220px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.day-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,12,24,.85))}
+.day-head .t{position:relative;z-index:1;padding:18px 20px}
+.day-head .date{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.day-head .date.hot{background:var(--gold);color:#2a1d05}
+.day-head h2{font:700 clamp(22px,4vw,30px)/1.25 "Noto Serif TC",serif;margin:8px 0 4px}
+.day-head p{margin:0;color:#eadfca;font-size:15px}
+.mapbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.92);color:#1f1a14;border:0;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fact b{display:block;font-size:12px;color:var(--ink-3);font-weight:500;letter-spacing:.06em}
+.fact span{font-size:15px;font-weight:500}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:6px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:58px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:50px 1fr;gap:20px;padding:6px 0 12px;position:relative}
+.tl li::before{content:"";position:absolute;left:53px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl li.key::before{background:var(--gold);border-color:var(--gold)}
+.tl .tm{font-size:13px;color:var(--ink-3);padding-top:4px;text-align:right;font-variant-numeric:tabular-nums}
+.tl .what{font-weight:500}
+.tl a{color:var(--accent-ink);text-decoration:none;border-bottom:1px dotted currentColor}
+.tl .note{font-size:14px;color:var(--ink-2)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:grid;gap:10px}
+
+/* place card */
+.place{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow)}
+.place.off{opacity:.62}
+.thumb{width:76px;height:76px;border-radius:9px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;font-size:30px;text-decoration:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.place .nm{font-weight:700;font-size:15px;line-height:1.35;text-decoration:none}
+.place .nm:hover{color:var(--accent-ink)}
+.place .ds{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:6px;align-items:center;font-size:12px}
+.tag{font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 7px;color:#fff;white-space:nowrap}
+.rate{font-weight:700;color:#a16207;white-space:nowrap}
+.cnt{color:var(--ink-3);font-weight:400}
+.flag{font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap;background:var(--accent-soft);color:var(--accent-ink)}
+.flag.top{background:#fef3c7;color:#92400e}
+.flag.closed{background:var(--bad-soft);color:var(--bad)}
+.hrs{color:var(--ink-3)}
+.acts{display:flex;gap:6px;margin-top:6px}
+.acts a,.acts button{font-size:12.5px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:7px;padding:2px 9px;text-decoration:none;cursor:pointer}
+.acts a:hover,.acts button:hover{border-color:var(--accent);color:var(--accent-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .flag.top{background:#3b2f0e;color:#fcd34d} :root:not([data-theme="light"]) .rate{color:#fcd34d}}
+:root[data-theme="dark"] .flag.top{background:#3b2f0e;color:#fcd34d}
+:root[data-theme="dark"] .rate{color:#fcd34d}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:14px}
+.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pocket{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tips .card p{margin:0;font-size:14.5px;color:var(--ink-2)}
+footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg/960px-Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg" alt="" onerror="this.remove()">
+  <button class="theme-btn" id="themeBtn" type="button">深色／淺色</button>
+  <div class="wrap">
+    <h1>清邁天燈節 2026</h1>
+    <p>11/20（五）– 11/25（三）・兩人・古城為主、排滿一點</p>
+    <div class="kpis">
+      <div class="kpi"><b>住</b><span>美平洲際（夜市旁）</span></div>
+      <div class="kpi"><b>重頭戲</b><span>11/24（二） 湄州大學天燈</span></div>
+      <div class="kpi"><b>週末市集</b><span>週六 Wualai・週日塔佩門</span></div>
+      <div class="kpi"><b>回程</b><span>11/25（三） 17:15 CNX</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="daynav" aria-label="每日行程"><div class="wrap" id="daynav"></div></nav>
+
+<main class="wrap">
+
+  <section class="alerts" aria-label="出發前要處理">
+    <div class="alert bad"><span class="ic">⚠️</span><div><b>11/24（二） 下午不能泡泳池。</b>你買的是湄州大學場，<b>13:40</b> 要到寧曼路 The Barisotel 集合，回到市區約 22:30。</div></div>
+    <div class="alert"><span class="ic">📅</span><div><b>11/21（六）已訂：</b>包車 08:30 從飯店出發（藍廟 → 天使瀑布 → 悟孟寺 → 素帖寺），16:00 送到 Blackitch，17:00 用餐，17:30 前一定要到。吃完在尼曼散步。</div></div>
+    <div class="alert"><span class="ic">🧭</span><div><b>一天一個區塊：</b>11/20（五） 夜市河邊｜11/21（六） 包車（北邊 → 素帖山）→ 尼曼晚餐、夜晚散步｜11/22（日） 城北椰子市集 → 古城 → 週日夜市｜11/23（一） 古城南門＋湄卡運河＋河邊｜11/24（二） 尼曼半天 → 湄州大學天燈｜11/25（三） 飯店周邊市場。</div></div>
+  </section>
+
+  <h2 class="sec" id="mapsec">小地圖</h2>
+  <p class="lead">點選日期會顯示當天路線（數字是順序）；點圓點看評分、營業時間，按「導航過去」直接開 Google 地圖。</p>
+  <div class="mapbox">
+    <div class="mapctl">
+      <div class="chips" id="mapDays"></div>
+      <div class="chips" id="mapCats"></div>
+    </div>
+    <div id="map" role="region" aria-label="景點分布地圖"></div>
+    <div id="mapInfo" aria-live="polite"></div>
+    <div class="maplegend"><span>🏨 飯店</span><span>① 當天順序</span><span style="color:#16a34a">⋯ 綠點線＝步行</span><span style="color:#2563eb">－－ 藍虛線＝Grab</span><span>淡黃框＝古城</span><span>評分、營業時間：2026/10/19–20 查 Google 地圖</span></div>
+  </div>
+
+  <h2 class="sec">交通與住宿</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>✈️ 航班</h4>
+      <table class="fl">
+        <tr><td>11/20（五）</td><td><b>JX741</b> 星宇・TPE → BKK・09:25–12:35</td></tr>
+        <tr><td>11/20（五）</td><td><b>FD4108</b> 亞航・BKK → CNX・16:35–17:55<br><span class="muted">曼谷轉機約 4 小時，同一個機場（蘇凡納布 BKK）：入境泰國、領行李，再到國內線櫃台重新托運</span></td></tr>
+        <tr><td>11/25（三）</td><td><b>JX1752</b> 星宇・CNX → TPE・17:15–21:45<br><span class="muted">國際線，15:15 前到機場</span></td></tr>
+      </table>
+      <p class="muted" style="margin:10px 0 0">訂位代號跟訂單編號看原 PDF，這頁不放。</p>
+    </div>
+    <div class="card">
+      <h4>🏨 清邁美平洲際酒店</h4>
+      <p style="margin:0 0 8px;font-size:15px">夜市區，走到平河 5 分鐘、到塔佩門約 15 分鐘。米其林入選的 Belén 就在飯店裡。</p>
+      <div class="acts"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=InterContinental+Chiang+Mai+The+Mae+Ping">Google 地圖 ↗</a></div>
+      <p class="muted" style="margin:8px 0 0">機場接送：KKday 專車（確認有沒有含 11/25（三） 回程）</p>
+    </div>
+    <div class="card">
+      <h4>🏮 天燈票（KKday・CHENG TRAVEL）</h4>
+      <p style="margin:0;font-size:14.5px;color:var(--ink-2)">湄州大學 Yi Peng・高級票＋往返接駁・2 張。含文化表演、每人 2 盞天燈、蘭納小吃 buffet、飲料、紀念品。<br>
+      <b style="color:var(--ink)">實名制，要帶護照（或影本）；不能穿短褲、短裙、無袖。</b>電子票先存到手機，場內網路不穩。</p>
+    </div>
+  </div>
+
+  <div id="days"></div>
+
+  <h2 class="sec" id="pocket">口袋名單</h2>
+  <p class="lead">全部都在 Google 地圖查過，還在營業（2026/10/19）。⭐ 是我推的，🔥 是近一兩年新開或最近很紅的，🏠 是在地人常去的。</p>
+  <div class="filters" id="filters"></div>
+  <div class="pocket" id="pocketList"></div>
+
+  <h2 class="sec">出門前要知道</h2>
+  <div class="tips">
+    <div class="card"><h4>🛕 進寺廟</h4><p>遮肩、過膝。帶一件薄外套或圍巾最省事。銀廟主殿女生不能進。</p></div>
+    <div class="card"><h4>🚕 交通</h4><p>Grab 最方便。古城內 1 公里內用走的比較快。天燈節晚上 Grab 會塞車加價，接駁車下車後走到大馬路再叫。</p></div>
+    <div class="card"><h4>💵 付款</h4><p>市集、小吃攤、雙條車只收現金。每天身上帶 2,000 THB 小鈔。</p></div>
+    <div class="card"><h4>🏮 天燈規則</h4><p>市區不准放天燈，違者最高罰 60,000 THB。市區可以漂水燈，天燈留給湄州大學會場。</p></div>
+    <div class="card"><h4>🌡️ 天氣</h4><p>11 月乾季，白天 30°C 左右，早晚 18–20°C。上素帖山、晚上在會場坐很久，帶件長袖。</p></div>
+    <div class="card"><h4>🙏 還沒定的</h4><p>市區水燈節官方活動（遊行、塔佩門開幕）11 月初才公布。出發前一週查 TAT 清邁或 Chiang Mai CityLife。</p></div>
+  </div>
+
+  <footer>
+    圖片：Wikimedia Commons（CC 授權）。地圖底圖：© Esri、© OpenStreetMap contributors。評分與營業時間 2026/10/19 從 Google 地圖查的，出發前再看一次。<br>
+    已排除：David's Kitchen、Ploen Ruedee Night Market、Gateway Coffee Roaster（永久歇業）；Vieng Joom On Teahouse（暫停營業）；Tha Phae 泰拳館（評分 3.9）。
+  </footer>
+</main>
+
+<script>
+const M = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+const IMG = {
+  chedi: W+"e/eb/Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg/960px-Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg",
+  chediTop: W+"2/20/20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg/960px-20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg",
+  singh: W+"4/42/Chiang_Mai_-_Wat_Phra_Singh_-_0001.jpg/960px-Chiang_Mai_-_Wat_Phra_Singh_-_0001.jpg",
+  phantao: W+"c/c2/%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%95%E0%B8%B2.JPG/960px-%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%95%E0%B8%B2.JPG",
+  thapae: W+"e/e0/20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg/960px-20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg",
+  yipeng: W+"2/22/Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg/960px-Yi_peng_sky_lantern_festival_San_Sai_Thailand.jpg",
+  yipeng2: W+"3/32/Yi_Peng_lanterns_in_Chiang_Mai_%2811067469754%29.jpg/960px-Yi_Peng_lanterns_in_Chiang_Mai_%2811067469754%29.jpg",
+  khaosoi: W+"6/6c/Khao_soi_Chiang_Mai.jpg/960px-Khao_soi_Chiang_Mai.jpg",
+  khaosoi2: W+"9/9d/Khao_Soi_02.jpg/960px-Khao_Soi_02.jpg",
+  suthep: W+"3/39/Wat_Phra_That_Doi_Suthep%2C_Doi_Suthep%2C_Thailand.jpg/960px-Wat_Phra_That_Doi_Suthep%2C_Doi_Suthep%2C_Thailand.jpg",
+  silver: W+"0/0d/Wat_Sri_Suphan%2C_Chiang_Mai-silver_temple_entrance_from_the_right.jpg/960px-Wat_Sri_Suphan%2C_Chiang_Mai-silver_temple_entrance_from_the_right.jpg",
+  bazaar: W+"a/a5/Chiang_Mai_Night_Bazaar_in_2018.jpg/960px-Chiang_Mai_Night_Bazaar_in_2018.jpg",
+  ping: W+"1/12/Ping_river%2C_Chiang_Mai%2C_Thailand.jpg/960px-Ping_river%2C_Chiang_Mai%2C_Thailand.jpg"
+};
+const CAT = {
+  temple:{n:"寺廟",i:"🛕"}, food:{n:"在地吃",i:"🍜"}, dine:{n:"好餐廳",i:"🍽️"}, cafe:{n:"咖啡甜點",i:"☕"},
+  bar:{n:"酒吧夜晚",i:"🍸"}, relax:{n:"按摩體驗",i:"💆"}, market:{n:"市集",i:"🛍️"}, sight:{n:"景點",i:"🌿"}
+};
+const HOTEL=[18.78291,98.99801];
+const WD=["日","一","二","三","四","五","六"];
+
+/* 地點資料：全部 2026/10/19 在 Google 地圖確認營業中。
+   ll=座標, r=評分, rc=評論數, h=營業時間, x=公休(0=日…6=六), top=推薦, hot=新/熱門, loc=在地人愛 */
+const P = {
+  // 寺廟
+  chedi:{n:"柴迪隆寺 Wat Chedi Luang",t:"temple",d:"古城正中央的崩塌大佛塔，清邁必看第一名。",q:"Wat Chedi Luang",ll:[18.78697,98.98658],r:4.7,rc:19213,h:"05:00–22:30",img:IMG.chediTop,top:1},
+  phantao:{n:"盼道寺 Wat Phan Tao",t:"temple",d:"柴迪隆寺隔壁的柚木大殿。天燈節前後掛滿燈籠，晚上最美。",q:"Wat Phan Tao Chiang Mai",ll:[18.78778,98.98775],h:"07:00 起",img:IMG.phantao,top:1},
+  inthakhin:{n:"城柱寺 Wat Inthakhin Sadue Muang",t:"temple",d:"古城正中心的金色小殿，晚上打燈。走路經過順便看。",q:"Wat Inthakhin Sadue Muang",ll:[18.78974,98.98703],r:4.6,rc:768,h:"24 小時"},
+  singh:{n:"帕辛寺 Wat Phra Singh",t:"temple",d:"清邁地位最高的寺。後方 Lai Kham 小殿的蘭納壁畫一定要看。",q:"Wat Phra Singh Woramahawihan",ll:[18.78853,98.98199],r:4.7,rc:17692,h:"05:30–19:30",img:IMG.singh,top:1},
+  chiangman:{n:"清曼寺 Wat Chiang Man",t:"temple",d:"清邁最老的寺（1296 年），大象圍繞的佛塔，人少好拍。",q:"Wat Chiang Man",ll:[18.79381,98.98927],r:4.7,rc:6250,h:"05:00–19:00"},
+  lokmolee:{n:"洛克莫利寺 Wat Lok Moli",t:"temple",d:"北護城河外，深色磚塔＋柚木殿，傍晚很好拍。",q:"Wat Lok Moli",ll:[18.79602,98.98257],r:4.7,rc:9128,h:"06:00–18:00"},
+  srisuphan:{n:"銀廟 Wat Sri Suphan",t:"temple",d:"整座殿用銀片打造，就在週六夜市路上。週六開到 23:00。主殿女生不能進。",q:"Wat Sri Suphan Silver Temple",ll:[18.77872,98.98365],r:4.5,rc:4699,h:"08:30–19:00（週六到 23:00）",img:IMG.silver,top:1},
+  umong:{n:"悟孟寺 Wat Umong",t:"temple",d:"森林裡的隧道寺，700 年歷史，很安靜。離 Baan Kang Wat 走路 10 分鐘。",q:"Wat Umong Suan Putthatham",ll:[18.78273,98.95211],r:4.6,rc:11891,h:"04:00–20:00"},
+  watket:{n:"Wat Ket Karam",t:"temple",d:"河東老區的寺，旁邊有老照片小博物館。飯店 Grab 5 分鐘。",q:"Wat Ket Karam",ll:[18.79244,99.00290],r:4.6,rc:1333,h:"06:00–21:00"},
+  suthep:{n:"素帖寺 Doi Suthep",t:"temple",d:"山頂金色佛塔，俯瞰整個清邁。Grab 約 30–40 分鐘，早上去人少。",q:"Wat Phra That Doi Suthep",ll:[18.80499,98.92163],r:4.7,rc:12176,h:"05:00–21:00",img:IMG.suthep,top:1},
+  phalat:{n:"帕拉寺 Wat Pha Lad",t:"temple",d:"素帖山半山腰的森林瀑布寺，評分比素帖寺還高。",q:"Wat Pha Lad",ll:[18.79940,98.93415],r:4.8,rc:8556,h:"06:00–17:30",top:1},
+  doikham:{n:"金山寺 Wat Phra That Doi Kham",t:"temple",d:"城南山上的大白佛，可看夕陽跟市區。泰國人很愛來許願。",q:"Wat Phra That Doi Kham",ll:[18.75952,98.91884],r:4.7,rc:23390,h:"06:00–18:00"},
+  // 景點
+  thapae:{n:"塔佩門 Tha Phae Gate",t:"sight",d:"古城東門，週日夜市起點，水燈節活動多在這裡。",q:"Tha Phae Gate",ll:[18.78781,98.99337],r:4.4,rc:29930,h:"24 小時",img:IMG.thapae},
+  lannafolk:{n:"蘭納民俗館 Lanna Folklife Centre",t:"sight",d:"三王紀念碑旁的小博物館，冷氣房，中午躲太陽剛好。",q:"Lanna Folklife Centre",ll:[18.79026,98.98836],r:4.3,rc:1316,h:"08:30–16:30",x:[1,2]},
+  artscentre:{n:"清邁藝文中心 City Arts & Cultural Centre",t:"sight",d:"三王紀念碑正後方，講清邁歷史，跟民俗館同一廣場。",q:"Chiang Mai City Arts & Cultural Centre",ll:[18.79024,98.98692],r:4.5,rc:1451,h:"08:30–16:30",x:[1,2]},
+  artmuseum:{n:"Fahlanna Art Museum",t:"sight",d:"2025 年 9 月新開，菸草倉庫改的沉浸式蘭納藝術館。門票約 555 THB 含飲料。",q:"Fahlanna Art Museum",ll:[18.79295,98.98502],r:4.8,rc:180,h:"10:00–19:00",x:[3],hot:1,top:1},
+  baankangwat:{n:"Baan Kang Wat 藝術村",t:"sight",d:"樹林裡的藝術家小屋群，陶藝、手作、咖啡。週一公休。",q:"Baan Kang Wat",ll:[18.77619,98.94836],r:4.5,rc:7289,h:"10:00–18:00",x:[1],top:1},
+  bhubing:{n:"蒲屏皇宮 Bhubing Palace",t:"sight",d:"素帖寺再往上 4 公里的皇室冬宮花園。要遮膝遮肩。",q:"Bhubing Palace",ll:[18.80530,98.90045],r:4.3,rc:5519,h:"08:30–15:30"},
+  huaytungtao:{n:"Huay Tueng Thao 水庫",t:"sight",d:"山腳下的湖，竹棚吃飯看湖，在地人週末去的地方。",q:"Huay Tueng Thao Reservoir",ll:[18.86659,98.94488],r:4.4,rc:3783,h:"06:30–17:30",loc:1},
+  bosang:{n:"Bo Sang 紙傘村",t:"sight",d:"手繪紙傘，可以現場畫在包包或手機殼上。",q:"Borsang Umbrella Community Enterprise",ll:[18.76417,99.08234],r:4.3,rc:302,h:"09:00–17:00",x:[2]},
+  maiiam:{n:"MAIIAM 當代美術館",t:"sight",d:"鏡面外牆的私人美術館，泰國當代藝術。只開週五到週一。",q:"MAIIAM Contemporary Art Museum",ll:[18.75723,99.09368],r:4.4,rc:1561,h:"10:00–18:00",x:[2,3,4]},
+  nawarat:{n:"那瓦拉橋 Nawarat Bridge",t:"sight",d:"市區漂水燈的核心地帶，飯店走路 10 分鐘。",q:"Nawarat Bridge",ll:[18.78761,99.00440],r:4.4,rc:430,img:IMG.ping,top:1},
+  barisotel:{n:"天燈接駁集合點 The Barisotel",t:"sight",d:"11/24（二） 13:40 在旁邊 The Baristro 停車場集合，回程也在這下車。",q:"The Barisotel by The Baristro",ll:[18.79768,98.96793],r:4.6,rc:713,img:IMG.yipeng2},
+  // 在地吃
+  khunyai:{n:"Khao Soi Khun Yai",t:"food",d:"古城北邊的家庭金麵，只開中午，賣完就收。",q:"Khao Soi Khun Yai",ll:[18.79533,98.98314],r:4.6,rc:2957,h:"10:00–14:00",x:[0],img:IMG.khaosoi,top:1,loc:1},
+  maesai:{n:"Khao Soi Maesai",t:"food",d:"米其林必比登金麵，下素帖山順路。週日公休。",q:"Khao Soi Maesai",ll:[18.79960,98.97521],r:4.5,rc:6115,h:"08:00–16:00",x:[0],top:1},
+  khaosoinimman:{n:"Kao Soy Nimman",t:"food",d:"寧曼路冷氣房金麵，離天燈集合點走路 3 分鐘。",q:"Kao Soy Nimman",ll:[18.79792,98.96928],r:4.2,rc:5732,h:"10:00–21:00"},
+  islam:{n:"Khao Soi Islam",t:"food",d:"夜市旁的穆斯林牛肉金麵老店，飯店走路 8 分鐘。",q:"Khao soi Islam Restaurant",ll:[18.78655,99.00203],r:4.4,rc:1870,h:"07:30–17:00",img:IMG.khaosoi2},
+  lamduan:{n:"Khao Soi Lamduan Faharm",t:"food",d:"河東老字號金麵，只開白天。",q:"Khao Soi Lamduan Faharm",ll:[18.81145,98.97889],r:4.2,rc:1434,h:"08:30–16:30"},
+  huenphen:{n:"Huen Phen",t:"food",d:"古城裡的泰北家常菜老店，晚上在後院的老屋開。",q:"Huen Phen Chiang Mai",ll:[18.78582,98.98515],r:4.0,rc:3922,h:"08:30–16:30、17:00–22:00"},
+  spchicken:{n:"SP Chicken",t:"food",d:"帕辛寺旁的烤雞小店，配糯米跟青木瓜沙拉。",q:"SP Chicken Chiang Mai",ll:[18.78755,98.98120],r:4.2,rc:2237,h:"10:00–17:00"},
+  cowboy:{n:"牛仔帽阿姨豬腳飯",t:"food",d:"北門夜市名攤，傍晚才開，一盤搞定。",q:"Chang Phueak Pork Leg Rice",ll:[18.79582,98.98552],r:4.2,rc:1917,h:"17:00–24:00",loc:1},
+  jok:{n:"Jok Somphet 粥",t:"food",d:"古城東北角，24 小時。早餐或宵夜都行。",q:"Jok Somphet Restaurant",ll:[18.79508,98.98980],r:4.2,rc:4618,h:"24 小時",loc:1},
+  tongtem:{n:"Tong Tem Toh",t:"food",d:"寧曼人氣泰北菜，烤豬頸、沾醬拼盤。會排隊。",q:"Tong Tem Toh",ll:[18.79665,98.96774],r:4.2,rc:6743,h:"08:00–23:00"},
+  cherngdoi:{n:"Cherng Doi 烤雞",t:"food",d:"寧曼巷子裡的泰北烤雞，在地人推薦。週一公休。",q:"Cherng Doi Roast Chicken",ll:[18.79926,98.96608],r:4.3,rc:3267,h:"11:00–20:00",x:[1],loc:1},
+  huenmuanjai:{n:"Huen Muan Jai",t:"food",d:"米其林必比登，木屋泰北菜。週三公休。",q:"Huen Muan Jai",ll:[18.79986,98.97561],r:4.4,rc:4920,h:"11:00–15:00、17:00–21:00",x:[3],top:1},
+  euang:{n:"Euang Kam Sai",t:"food",d:"米其林必比登，用自家農場食材的泰北菜。古城南門外，接週六夜市剛好。",q:"Euang Kam Sai Northern Thai Cuisine",ll:[18.77157,98.98018],r:4.6,rc:416,h:"11:00–21:00",hot:1},
+  chawee:{n:"CHAWEE",t:"food",d:"2026 米其林必比登新上榜，家傳食譜做的季節菜。週二公休。",q:"CHAWEE Chiang Mai",ll:[18.82582,98.97947],r:4.9,rc:127,h:"11:00–15:00、17:00–21:00",x:[2],hot:1},
+  soontaree:{n:"Huan Soontaree",t:"food",d:"泰北民謠歌手開的餐廳，她本人會上台唱。必比登。週日公休。",q:"Huan Soontaree",ll:[18.83083,98.99439],r:4.3,rc:1035,h:"16:30–23:00",x:[0]},
+  khajohn:{n:"Lung Khajohn Wat Ket",t:"food",d:"Wat Ket 的在地早午餐攤，必比登。週日公休。",q:"Lung Khajohn Wat Ket",ll:[18.79230,99.00220],r:4.6,rc:413,h:"06:00–14:30",x:[0],loc:1},
+  guayjub:{n:"Guay Jub Chang Moi Tat Mai",t:"food",d:"粿條捲湯，必比登，飯店走路 12 分鐘。",q:"Guay Jub Chang Moi Tat Mai",ll:[18.78991,98.99879],r:4.5,rc:1168,h:"10:00–15:00",loc:1},
+  roti:{n:"Roti Pa Dae",t:"food",d:"塔佩路的晚上煎餅攤，必比登。宵夜。",q:"Roti Pa Dae",ll:[18.78805,98.99589],r:4.2,rc:2239,h:"18:30–24:00",loc:1},
+  sanpakoi:{n:"Kanomjeen Sanpakoi",t:"food",d:"泰式米線，必比登。河東，週日公休。",q:"Kanomjeen Sanpakoi",ll:[18.78567,99.00860],r:4.4,rc:2324,h:"11:00–23:00",x:[0],loc:1},
+  namngiao:{n:"Nam Ngiao Yong（Tanin 市場）",t:"food",d:"泰北番茄豬血湯麵，米其林入選。在 Tanin 市場裡。",q:"Nam Ngiao yong Tanin Market",ll:[18.80444,98.98386],r:4.5,rc:168,h:"08:00–17:30",loc:1},
+  gingerfarm:{n:"Ginger Farm Kitchen",t:"food",d:"One Nimman 裡的農場風泰菜，環境舒服，不用排隊。",q:"GINGER FARM kitchen at ONENIMMAN",ll:[18.79984,98.96755],r:4.3,rc:3725,h:"11:00–23:00"},
+  meena:{n:"Meena Rice Based Cuisine",t:"food",d:"稻田邊吃五色米飯，必比登。Grab 20 分鐘。",q:"Meena Rice Based Cuisine",ll:[18.78464,99.04589],r:4.4,rc:2296,h:"10:00–20:30"},
+  kiti:{n:"KitiPanit",t:"food",d:"塔佩路百年柚木老宅，米其林入選的泰北菜。週二公休。",q:"KitiPanit Chiang Mai",ll:[18.78797,99.00047],r:4.3,rc:1019,h:"11:30–15:00、17:00–22:00",x:[2],img:IMG.khaosoi2},
+  dash:{n:"Dash Teak House",t:"food",d:"古城柚木房子餐廳，晚上點燈很有氣氛。週日公休。",q:"Dash Teak House",ll:[18.78330,98.99148],r:4.5,rc:3258,h:"10:00–22:00",x:[0]},
+  // 好餐廳
+  blackitch:{n:"Blackitch Artisan Kitchen",t:"dine",d:"16 席無菜單私廚，發酵＋炭火，米其林入選。每人 2,590 THB＋10% 服務費，二樓用餐。已訂 11/21（六） 17:00。",q:"Blackitch Artisan Kitchen",ll:[18.79813,98.96956],r:4.6,rc:401,h:"17:00–22:00",x:[3],top:1},
+  oxygen:{n:"Oxygen Dining Room",t:"dine",d:"河畔 Cross Chiang Mai 的玻璃屋，法式＋泰北套餐。訂靠窗。",q:"Oxygen Dining Room",ll:[18.80176,99.00458],r:4.4,rc:336,h:"11:30–22:00",top:1},
+  belen:{n:"Belén by Paulo Airaudo",t:"dine",d:"就在美平洲際飯店裡，米其林入選的歐陸套餐。週三公休。",q:"Belén by Paulo Airaudo",ll:[18.78273,98.99779],r:4.9,rc:27,h:"17:30–23:00",x:[3],hot:1},
+  rasik:{n:"Rasik Local Kitchen",t:"dine",d:"137 Pillars 飯店裡的泰北套餐，必比登。週二公休。",q:"RASIK LOCAL KITCHEN",ll:[18.78105,98.99576],r:4.2,rc:576,h:"17:00–21:00",x:[2]},
+  // 咖啡甜點
+  akha:{n:"Akha Ama Phrasingh",t:"cafe",d:"阿卡族自家種的豆子，清邁咖啡代表。帕辛寺旁。",q:"Akha Ama Phrasingh",ll:[18.78837,98.98319],r:4.6,rc:3389,top:1},
+  twentymar:{n:"TWENTY MAR",t:"cafe",d:"三王紀念碑旁的清水模咖啡，Google 4.9，最近很紅。",q:"TWENTY MAR Chiang Mai",ll:[18.78927,98.98794],r:4.9,rc:2372,h:"08:00–18:00",hot:1,top:1},
+  graph:{n:"GRAPH Cafe",t:"cafe",d:"古城小巷的精品咖啡，創意特調。位子很少。",q:"GRAPH Cafe Chiang Mai",ll:[18.79166,98.99154],r:4.5,rc:1276,h:"09:00 起"},
+  fern:{n:"Fern Forest Cafe",t:"cafe",d:"古城西北角，蕨類庭園，椰子蛋糕。",q:"Fern Forest Cafe",ll:[18.79336,98.98202],r:4.4,rc:3615,h:"08:00–20:00"},
+  ristr8to:{n:"Ristr8to Original",t:"cafe",d:"拉花世界冠軍的店，寧曼代表。天燈集合前喝一杯。",q:"Ristr8to Original",ll:[18.79910,98.96723],r:4.6,rc:1310,h:"07:00–17:30",top:1},
+  khagee:{n:"Khagee",t:"cafe",d:"河東的日式麵包店，賣完就收。飯店過河 10 分鐘。",q:"Khagee Chiang Mai",ll:[18.78617,99.00523],r:4.5,rc:994,h:"09:00–17:00"},
+  montnomsod:{n:"Mont Nomsod 牛奶吐司",t:"cafe",d:"泰國人從小吃到大的鮮奶＋烤吐司，下午才開。",q:"Mont Nomsod Chiangmai",ll:[18.79794,98.96674],r:4.2,rc:2366,h:"15:30–23:30",loc:1},
+  // 酒吧夜晚
+  northgate:{n:"North Gate Jazz Co-Op",t:"bar",d:"北門旁的小爵士酒吧，每晚現場演出，人會滿到街上。",q:"The North Gate Jazz Co-Op",ll:[18.79523,98.98707],r:4.7,rc:5707,h:"19:00–24:00",top:1},
+  barsan:{n:"Bar.San.",t:"bar",d:"2025 泰國 20 大酒吧第 10 名。飯店走路 5 分鐘。",q:"Bar.San. Chiang Mai",ll:[18.78433,99.00309],r:4.8,rc:473,h:"18:00–24:00",hot:1,top:1},
+  northcountry:{n:"North Country",t:"bar",d:"百年柚木屋裡的 speakeasy，用山上的咖啡和茶調酒。",q:"North Country Chiang Mai",ll:[18.78791,99.00051],r:4.8,rc:121,h:"19:00–24:00",hot:1},
+  demon:{n:"demon's murmur",t:"bar",d:"老染坊改的新酒吧，用氣味點酒。",q:"demon's murmur Chiang Mai",ll:[18.78509,99.00357],r:4.9,rc:58,h:"19:00–01:00",hot:1},
+  barnotfound:{n:"BAR NOT FOUND",t:"bar",d:"2025 泰國 20 大酒吧第 12 名，隱藏酒吧。北門外。",q:"BAR NOT FOUND Chiang Mai",ll:[18.80081,98.98397],r:4.9,rc:157,h:"19:00–24:00",hot:1},
+  riverside:{n:"The Riverside",t:"bar",d:"河邊老牌餐酒館，有現場樂團。",q:"The Riverside Bar & Restaurant",ll:[18.78985,99.00403],r:4.3,rc:2520,h:"11:00–01:00"},
+  goodview:{n:"The Good View",t:"bar",d:"Riverside 隔壁，河景、樂團、泰菜。",q:"The Good View Bar & Restaurant",ll:[18.79042,99.00364],r:4.3,rc:4824,h:"17:00–01:00"},
+  // 按摩體驗
+  fahlanna:{n:"Fah Lanna Spa（古城店）",t:"relax",d:"高評價按摩，環境像小渡假村，要預約。",q:"Fah Lanna Spa Old City",ll:[18.79292,98.98605],r:4.5,rc:2110,h:"12:00–21:00",top:1},
+  lila:{n:"Lila Thai Massage（Ratchadamnoen）",t:"relax",d:"更生人經營的按摩，手法紮實、價格實在。這家 4.8 分。",q:"Lila Thai Massage Ratchadamnoen",ll:[18.78836,98.98639],r:4.8,rc:1154,h:"10:00–22:00",top:1},
+  hotelspa:{n:"飯店 Spa（美平洲際）",t:"relax",d:"不想出門就在飯店做。",q:"InterContinental Chiang Mai the Mae Ping",ll:HOTEL},
+  cooking:{n:"Grandma's Home 料理課",t:"relax",d:"半天課含逛市場，有接送。Google 4.9。在城南，地圖上看不到。",q:"Grandma's Home Cooking School",ll:[18.67747,99.05452],r:4.9,rc:976,nomap:1},
+  // 市集
+  wualai:{n:"週六夜市 Wua Lai Walking Street",t:"market",d:"只開週六，古城南門外的銀器街。比週日夜市小、好逛。",q:"Wua Lai Walking Street Saturday Market",ll:[18.78089,98.98777],r:4.5,rc:8187,h:"週六 17:00–23:00",img:IMG.silver,top:1},
+  sunday:{n:"週日夜市 Sunday Walking Street",t:"market",d:"從塔佩門沿 Ratchadamnoen 路走到帕辛寺，清邁最大夜市。",q:"Tha Phae Gate",ll:[18.78781,98.99337],h:"週日 16:00–23:00",img:IMG.thapae,top:1},
+  bazaar:{n:"Anusarn 夜市",t:"market",d:"每天開，飯店旁邊。海鮮、烤魚、啤酒。",q:"Anusarn Market",ll:[18.78278,99.00023],r:4.2,rc:4572,h:"17:00–23:00",img:IMG.bazaar},
+  chiangmaigate:{n:"清邁門市場 Chiang Mai Gate Market",t:"market",d:"古城南門外，白天市場、傍晚小吃攤。",q:"Chiang Mai Gate Market",ll:[18.78154,98.98849],r:4.5,rc:10305,loc:1},
+  warorot:{n:"瓦洛洛市場 Warorot",t:"market",d:"在地人的大市場。買伴手禮：青辣椒醬、泰北香腸、果乾。",q:"Warorot Market Chiang Mai",ll:[18.79015,99.00072],r:4.4,rc:7346,h:"06:00–18:00",top:1,loc:1},
+  lamyai:{n:"花市 Ton Lam Yai",t:"market",d:"Warorot 隔壁的花市跟水果攤，順路逛。",q:"Ton Lam Yai Market",ll:[18.79027,99.00131],r:4.3,rc:676,h:"07:30–17:30",loc:1},
+  onenimman:{n:"One Nimman",t:"market",d:"寧曼路口的紅磚商場，設計小店、咖啡。週五到週日有 White Market 文創市集（11:00–22:00）。",q:"One Nimman",ll:[18.80028,98.96764],r:4.5,rc:13704,h:"11:00–22:00"},
+  // ---- 2026/10/20 加入（你的推薦清單，Google 地圖查過）----
+  jetyot:{n:"柒遙寺 Wat Jet Yot",t:"temple",d:"仿印度菩提伽耶的七尖塔古寺，樹多人少。寧曼北邊。",q:"Wat Jedyod Royal Temple Chiang Mai",ll:[18.80902,98.97173],r:4.7,rc:4450,h:"06:00–18:00"},
+  kalm:{n:"Kalm Village",t:"sight",d:"古城裡的蘭納工藝美學園區，展覽、選物、咖啡，免門票。週三休。",q:"Kalm Village Chiang Mai",ll:[18.78336,98.98647],r:4.8,rc:2935,h:"09:30–18:30",x:[3],top:1,hot:1},
+  maekha:{n:"湄卡運河 Mae Kha Canal",t:"sight",d:"整治後的運河步道，被叫「清邁小樽」，傍晚點燈後最好看。",q:"Mae Kha Canal Chiang Mai",ll:[18.77707,98.99557],r:4.2,rc:6295,h:"16:00–22:00",hot:1},
+  angkaew:{n:"清邁大學 Ang Kaew 湖",t:"sight",d:"清大校園裡的湖，傍晚看素帖山夕陽，學生散步的地方。",q:"Angkaew Reservoir",ll:[18.80658,98.95178],r:4.7,rc:7437,h:"05:00–22:00",loc:1},
+  khantoke:{n:"舊清邁文化中心（帝王餐）",t:"sight",d:"坐地上吃泰北小碟料理，看蘭納舞蹈表演。要先訂。",q:"Old Chiangmai Cultural Center",ll:[18.77219,98.98011],r:4.3,rc:2492,h:"09:00–21:00"},
+  chamcha:{n:"Chamchaa 雨樹市集",t:"market",d:"大雨樹下的手作市集，只開週末白天。Grab 20 分鐘。",q:"Chamchaa Market",ll:[18.78531,99.04770],r:4.6,rc:2150,h:"週末 09:00–15:00",x:[1,2,3,4,5]},
+  coconut:{n:"椰子市集 Coconut Market",t:"market",d:"椰子林裡的週末市集，小吃多、好拍。Grab 15 分鐘。",q:"Coconut Market Chiang Mai",ll:[18.81777,99.01011],r:4.5,rc:4694,h:"週末 08:00–15:00",x:[1,2,3,4,5]},
+  prakit:{n:"Khao Soi Lung Prakit Kad Kom",t:"food",d:"Netflix《Somebody Feed Phil》拍過的牛肉金麵。古城南邊。",q:"Khao Soi Lung Prakit Kad Kom",ll:[18.77450,98.98970],r:4.4,rc:3855,h:"09:30–16:30",loc:1},
+  naito:{n:"Nai To 粥",t:"food",d:"在地人排隊的豬肉粥，配半熟蛋。飯店南邊 Grab 5 分鐘。",q:"Nai To Congee Shop Chiang Mai",ll:[18.77914,98.99569],r:4.6,rc:1323,loc:1},
+  kati:{n:"Kati Breakfast and Brunch",t:"food",d:"古城裡的綠意早午餐，也有泰式早餐。",q:"Kati Breakfast and Brunch",ll:[18.78800,98.98872],r:4.4,rc:1435,h:"07:30–15:00"},
+  charmchao:{n:"Charm Chao 復古早餐",t:"food",d:"90 年代風泰式早餐，烤吐司配奶茶。Baan Kang Wat 旁，只開早上，週三休。",q:"Charm Chao Chiang Mai",ll:[18.77427,98.94670],r:4.6,rc:298,h:"08:00–12:00",x:[3],loc:1},
+  landai:{n:"Baan Landai",t:"dine",d:"很多 YouTuber 推的精緻泰菜，蝶豆花芒果糯米。難訂，要提前。週一休。",q:"Baan Landai Fine Thai Cuisine",ll:[18.79403,98.98746],r:4.6,rc:1564,h:"11:00–14:30、17:00–20:30",x:[1],top:1},
+  ginger:{n:"The House by Ginger",t:"dine",d:"復古華麗裝潢的泰菜餐廳，塔佩門北邊。",q:"THE HOUSE by Ginger Chiang Mai",ll:[18.79279,98.99322],r:4.3,rc:3520,h:"11:00–23:00"},
+  ekachan:{n:"Ekachan",t:"dine",d:"河邊的泰國各地民族菜，飯店走路 5 分鐘。",q:"Ekachan The Wisdom of Ethnic Thai Cuisine",ll:[18.78322,99.00353],r:4.3,rc:1236,h:"11:00–15:00、17:00–22:00"},
+  panyo:{n:"PANYO Modern Thai",t:"dine",d:"現代泰菜，煙燻鴨胸紅咖哩。Google 4.9。飯店走路 5 分鐘。週日休。",q:"PANYO Modern Thai Cuisine",ll:[18.78500,99.00350],r:4.9,rc:409,h:"11:30–15:00、18:00–22:00",x:[0],hot:1,top:1},
+  redbox:{n:"Redbox",t:"dine",d:"現代東南亞料理，適合約會。寧曼附近。週二休。",q:"Redbox Restaurant Chiang Mai",ll:[18.80168,98.96995],r:4.7,rc:558,h:"11:30–14:00、17:30–22:00",x:[2]},
+  saiyut:{n:"Saiyut & Doctor Sai Kitchen",t:"dine",d:"宮廷風泰菜，雕花前菜拼盤。古城北 Grab 15 分鐘。",q:"Saiyut & Doctor Sai Kitchen",ll:[18.82203,98.98725],r:4.7,rc:2329},
+  roast8ry:{n:"Roast8ry Coffee Lab",t:"cafe",d:"Ristr8to 同老闆的旗艦店，寧曼。",q:"Roast8ry Coffee Lab",ll:[18.79889,98.96866],r:4.4,rc:2781,h:"08:00–17:00"},
+  mars:{n:"MARS.cnx",t:"cafe",d:"火星太空艙主題咖啡，晚上變酒吧。古城西邊。",q:"MARS.cnx",ll:[18.79155,98.97855],r:4.4,rc:1234,h:"09:00–00:30",hot:1},
+  baristroasian:{n:"The Baristro Asian Style",t:"cafe",d:"日式枯山水庭園咖啡，離 Baan Kang Wat Grab 5 分鐘。",q:"The Baristro Asian Style",ll:[18.78995,98.95167],r:4.7,rc:3435,h:"08:00–18:00",hot:1},
+  baristroping:{n:"The Baristro x Ping River",t:"cafe",d:"河邊老房子加草地，看河喝咖啡。飯店北邊 Grab 10 分鐘。",q:"The Baristro x Ping River",ll:[18.81582,99.00025],r:4.6,rc:2696,h:"08:00–18:00"},
+  fernpresso:{n:"Fernpresso at Lake",t:"cafe",d:"湖邊植物系咖啡，看山。古城西南 Grab 20 分鐘。",q:"Fernpresso at Lake",ll:[18.76155,98.93494],r:4.6,rc:1735,h:"07:45–17:15"},
+  earlyowls:{n:"Early Owls",t:"cafe",d:"大草坪咖啡，可以坐在草地上。古城北 Grab 10 分鐘。週三休。",q:"Early Owls Chiang Mai",ll:[18.80586,98.98903],r:4.6,rc:2074,h:"09:00–18:30",x:[3]},
+  klay:{n:"KLĀY cafe",t:"cafe",d:"日系 Japandi 風早午餐咖啡，寧曼。",q:"KLĀY cafe Chiang Mai",ll:[18.79850,98.96861],r:4.7,rc:1232,h:"08:30–18:00"},
+  brewginning:{n:"Brewginning Coffee",t:"cafe",d:"Chang Moi 路口的老宅咖啡，塔佩門走路 3 分鐘。",q:"Brewginning Coffee",ll:[18.79029,98.99481],r:4.6,rc:1438,h:"07:00–19:00"},
+  siamaya:{n:"Siamaya 巧克力",t:"cafe",d:"泰式香料口味手工巧克力，伴手禮好選擇。塔佩路上。",q:"Siamaya Chocolate Chiang Mai",ll:[18.78822,99.00000],r:4.8,rc:307,h:"10:00–20:00"},
+  faces:{n:"The FACES Gallery & Gastro Bar",t:"bar",d:"吳哥窟石雕庭園裡的餐酒館，晚上氣氛特別。古城南門外。",q:"The FACES Gallery & Gastro Bar",ll:[18.78179,98.98731],r:4.4,rc:1315,h:"13:00–22:00"},
+  boyblues:{n:"Boy Blues Bar",t:"bar",d:"夜市裡的藍調酒吧，現場演出。飯店走路 3 分鐘。週日休。",q:"Boy Blues Bar Chiang Mai",ll:[18.78543,99.00021],r:4.7,rc:995,h:"19:00–24:00",x:[0]},
+  zoe:{n:"Zoe in Yellow",t:"bar",d:"古城東北角的背包客派對區，音樂很大聲。",q:"Zoe in Yellow",ll:[18.79089,98.99049],r:4.2,rc:5020,h:"17:00–00:30"},
+  zira:{n:"Zira Spa",t:"relax",d:"蘭納宮廷風 Spa，Google 4.9（3,800+ 則）。塔佩門旁。",q:"Zira Spa Chiang Mai",ll:[18.79054,98.99291],r:4.9,rc:3875,h:"10:00–22:00",top:1},
+  oasis:{n:"Oasis Spa Lanna",t:"relax",d:"帕辛寺旁的莊園式 Spa，價位高。",q:"Oasis Spa Lanna Wat Prasing",ll:[18.78728,98.98231],r:4.8,rc:1437,h:"10:00–24:00"},
+  banden:{n:"藍廟 Wat Ban Den",t:"temple",d:"湄登的大型寺廟群，藍、金色加緬甸風格雕刻。清邁北邊約 50 分鐘車程。",q:"Wat Den Sali Sri Muang Kaen (Wat Ban Den)",ll:[19.15774,98.97848],r:4.7,rc:7841,h:"07:00–18:00"},
+  dantewada:{n:"天使瀑布公園 Dantewada Land of Angels",t:"sight",d:"湄登的瀑布造景公園，很好拍。離藍廟約 15 分鐘車程。",q:"Dantewada Land of Angels Waterfall Park",ll:[19.12320,98.94206],r:4.5,rc:5893,h:"08:00–18:00"},
+  nana:{n:"Nana Jungle 竹林週六市集",t:"market",d:"只開週六早上，竹林裡的手工麵包市集。要早點去拿號碼牌排隊。",q:"Bamboo Saturday Market (Nana Jungle)",ll:[18.82660,98.95261],r:4.5,rc:434,h:"週六 07:00–11:00",x:[0,1,2,3,4,5],hot:1,top:1},
+  malin:{n:"Malin Plaza 清大夜市",t:"market",d:"清邁大學前的學生夜市，便宜小吃、衣服。Ang Kaew 湖走路 10 分鐘。",q:"Malin Plaza Chiang Mai",ll:[18.80815,98.95636],r:4.2,rc:1499,h:"10:00–23:00（晚上最熱鬧）",loc:1},
+  makkha:{n:"Makkha Health & Spa（夜市店）",t:"relax",d:"日系加蘭納風 Spa，飯店走路 3 分鐘。",q:"Makkha Health & Spa Chiang Mai Night Bazaar",ll:[18.78406,98.99934],r:4.8,rc:943,top:1}
+};
+
+/* 每日：dow=星期。legs=[說明, walking|driving, [地點…]]，"hotel"=飯店 */
+const DAYS = [
+  {id:"d1",dow:5,date:"11/20（五）",title:"抵達、夜市暖身",sub:"晚上才到，不排景點，吃飽逛夜市、喝一杯就好。",img:IMG.bazaar,
+   facts:[["住","美平洲際"],["主軸","飯店周邊（河東）"],["必吃","Anusarn 夜市"]],
+   tl:[["17:55","抵達清邁機場 CNX","找 KKday 舉牌接機，到飯店約 20 分鐘"],
+       ["19:00","入住美平洲際","俱樂部酒廊有小點可先墊肚子"],
+       ["19:45","晚餐 [bazaar]","想坐下來吃好一點：[ekachan]、[panyo]，或河邊的 [oxygen]（開到 22:00）"],
+       ["21:00","喝一杯 [northcountry]","柚木老屋酒吧；想聽現場：[boyblues]"]],
+   legs:[["晚上：夜市 → 酒吧 → 回飯店","walking",["hotel","bazaar","northcountry","hotel"]]],
+   near:["bazaar","ekachan","panyo","oxygen","roti","northcountry","boyblues","barsan","demon","riverside","goodview","belen"],
+   far:["nawarat","thapae"],
+   tired:["makkha","hotelspa","belen"]},
+
+  {id:"d2",dow:6,date:"11/21（六）",title:"包車：藍廟、天使瀑布、悟孟寺、素帖山＋Blackitch＋尼曼夜晚",sub:"白天照已經訂好的包車行程，16:00 送到尼曼吃 Blackitch，吃完就在尼曼散步、吃甜點，再 Grab 回飯店。",img:IMG.suthep,
+   facts:[["區域","北邊湄登 → 素帖山 → 尼曼"],["已訂","包車 08:30 出發、Blackitch 17:00"],["晚上","尼曼散步：One Nimman、牛奶吐司"]],
+   tl:[["08:30","包車從飯店出發","已訂"],
+       ["09:45","[banden]","藍廟，車程約 50 分鐘"],
+       ["11:00","[dantewada]","天使瀑布公園。午餐地點包車行程沒寫，問司機推薦"],
+       ["14:00","[umong]","森林隧道寺；旁邊的 [baankangwat] 走路 10 分鐘，有空可以順路"],
+       ["15:10","[suthep]","山頂金色佛塔"],
+       ["16:00","包車送去 Blackitch","下山約 30 分鐘"],
+       ["17:00","晚餐 [blackitch]","已訂。17:30 前一定要到。每人 2,590 THB＋10% 服務費，結帳時看清楚帳單",1],
+       ["19:30","走去 [onenimman]","走路 5 分鐘，開到 22:00，週五到週日有 White Market"],
+       ["20:30","甜點 [montnomsod]","牛奶吐司，開到 23:30"],
+       ["21:30","Grab 回飯店","約 15–20 分鐘。還想逛：[malin] 清大夜市開到 23:00"]],
+   legs:[["包車：飯店 → 藍廟 → 天使瀑布","driving",["hotel","banden","dantewada"]],
+         ["包車：悟孟寺 → 素帖寺 → Blackitch","driving",["dantewada","umong","suthep","blackitch"]],
+         ["晚上：尼曼散步（步行）","walking",["blackitch","onenimman","montnomsod"]],
+         ["回飯店","driving",["montnomsod","hotel"]]],
+   near:["onenimman","montnomsod","malin","gingerfarm","tongtem","baankangwat","baristroasian","phalat"],
+   far:["wualai","srisuphan","nana"],
+   tired:["hotelspa"],
+   note:"白天是已訂的包車行程，照司機的時間走。Wualai 週六夜市這次沒排；吃完還想去的話，Grab 15 分鐘，開到 23:00。"},
+
+  {id:"d3",dow:0,date:"11/22（日）",title:"椰子市集＋古城一整天＋週日夜市",sub:"早上去城北的椰子市集吃早餐，中午前進古城走完寺廟，傍晚逛週日夜市，一路往塔佩門走回飯店。",img:IMG.thapae,
+   facts:[["區域","城北市集 → 古城（全程步行）"],["限定","椰子市集（週末）、週日夜市"],["必吃","椰子市集早餐、Huen Phen 泰北菜、夜市小吃"]],
+   tl:[["08:00","早餐 [coconut]","週末限定，08:00 開到 15:00，在市集吃早餐。Grab 15 分鐘，帶現金"],
+       ["10:15","Grab 進古城，[chiangman]","清邁最老的寺，Grab 15 分鐘"],
+       ["11:15","[lannafolk]＋[artscentre]","三王紀念碑廣場，週一、二休"],
+       ["12:00","午餐 [huenphen]","柴迪隆寺旁的泰北老店"],
+       ["13:00","[chedi] → [phantao] → [inthakhin]","三座寺連在一起，走路幾分鐘"],
+       ["14:15","[singh]＋[akha]","後方 Lai Kham 小殿壁畫一定要看"],
+       ["15:15","按摩 [fahlanna]","12–21 點，要預約；或去 [artmuseum] 看展"],
+       ["17:30","[sunday]","走到 Ratchadamnoen 路，往塔佩門方向逛，寺廟院子吃晚餐",1],
+       ["20:30","塔佩門 → [nawarat] → 飯店","走路約 15 分鐘，順路看河邊天燈節布置"]],
+   legs:[["早上：飯店 → 椰子市集","driving",["hotel","coconut"]],
+         ["Grab 進古城","driving",["coconut","chiangman"]],
+         ["清曼寺 → 三王 → 午餐（步行）","walking",["chiangman","lannafolk","huenphen"]],
+         ["下午：柴迪隆寺 → 盼道寺 → 帕辛寺（步行）","walking",["huenphen","chedi","phantao","inthakhin","singh"]],
+         ["咖啡 → 按摩（步行）","walking",["singh","akha","fahlanna"]],
+         ["晚上：週日夜市一路走回飯店（步行）","walking",["fahlanna","thapae","nawarat","hotel"]]],
+   near:["kati","spchicken","twentymar","fern","mars","artmuseum","lokmolee","kalm","zira","lila","oasis","brewginning","northgate","cowboy"],
+   far:["chamcha","earlyowls","baankangwat"],
+   tired:["fahlanna","lila","zira","hotelspa"],
+   note:"週日公休：Khun Yai、Khao Soi Mae Sai、Dash、Kanomjeen Sanpakoi、Lung Khajohn、Huan Soontaree、PANYO、Boy Blues。"},
+
+  {id:"d4",dow:1,date:"11/23（一）",title:"古城南門＋湄卡運河＋河邊（天燈節前夕）",sub:"早上上料理課或看展，下午在古城南門一帶散步、按摩，傍晚湄卡運河，晚上回河邊吃 Oxygen，再沿河走去看天燈節布置。",img:IMG.ping,
+   facts:[["區域","古城南門 → 湄卡運河 → 平河"],["必吃","Lung Prakit 牛肉金麵、Oxygen"],["要訂","Oxygen（靠窗）、料理課（想上的話）"]],
+   tl:[["09:00","二選一：料理課 [cooking]","有接送，半天含午餐，時間以訂到的場次為準"],
+       ["10:00","或：看展 [artmuseum]","不上課的話。2025 新開的沉浸式蘭納藝術館"],
+       ["12:00","午餐 [prakit]","不上課的話。Netflix 拍過的牛肉金麵，Grab 10 分鐘"],
+       ["13:30","走 [chiangmaigate] → [kalm]","Kalm Village 是古城裡的工藝美學園區"],
+       ["14:45","按摩 [oasis]","走路 10 分鐘；想便宜一點：[lila]"],
+       ["16:30","[maekha]","Grab 5 分鐘，16:00 開始有攤位"],
+       ["19:00","晚餐 [oxygen]","河邊玻璃屋，訂靠窗，Grab 10 分鐘",1],
+       ["20:30","[nawarat] → [lamyai] → [thapae]","沿河走去看天燈節布置，再走回飯店"]],
+   legs:[["早上：飯店 → 美術館（不上課的話）","driving",["hotel","artmuseum"]],
+         ["中午：Grab 到南門吃金麵","driving",["artmuseum","prakit"]],
+         ["下午：南門 → Kalm → 按摩（步行）","walking",["prakit","chiangmaigate","kalm","oasis"]],
+         ["傍晚：Grab 到湄卡運河","driving",["oasis","maekha"]],
+         ["晚上：Grab 到河邊吃 Oxygen","driving",["maekha","oxygen"]],
+         ["Grab 到那瓦拉橋","driving",["oxygen","nawarat"]],
+         ["河邊 → 花市 → 塔佩門 → 飯店（步行）","walking",["nawarat","lamyai","thapae","hotel"]]],
+   near:["euang","faces","dash","huenphen","zira","ekachan","panyo","riverside","goodview","barsan","northcountry","boyblues","demon"],
+   far:["maiiam","bosang","baristroping","meena"],
+   tired:["hotelspa","makkha","lila"],
+   note:"週一公休：Baan Kang Wat、Baan Landai、Cherng Doi 烤雞、蘭納民俗館、清邁藝文中心。天燈節市區活動的時間 11 月中才會公布，出發前再確認。"},
+
+  {id:"d5",dow:2,date:"11/24（二）",title:"尼曼半天＋萬人天燈節（湄州大學）",sub:"集合點就在尼曼，所以早上直接去尼曼逛、吃金麵，下午從尼曼出發去天燈會場，中間不回飯店。",img:IMG.yipeng,hot:1,
+   facts:[["區域","尼曼 → 湄州大學"],["集合","13:40 The Barisotel"],["回來","約 22:30 寧曼"]],
+   tl:[["08:00","飯店早餐，換好衣服再出門","今天不回飯店：長褲、有袖上衣，帶薄外套、護照影本、行動電源"],
+       ["09:30","Grab 到 [jetyot]","七尖塔古寺，人少，Grab 20 分鐘"],
+       ["10:15","咖啡 [roast8ry]","或 [klay]，走路 15 分鐘"],
+       ["11:00","逛尼曼巷子、[klay]","日系早午餐咖啡，或隨意逛 Soi 7–9 的小店"],
+       ["11:45","午餐 [maesai]","必比登金麵，走路 10 分鐘；或 [khaosoinimman]"],
+       ["13:00","[ristr8to] 喝咖啡","離集合點 3 分鐘"],
+       ["13:40","[barisotel] 集合","晚到不等，不能退費",1],
+       ["14:00","展覽 → 16:00 蘭納小吃 buffet","金麵、雞肉飯、竹筒飯"],
+       ["18:00","進儀式區 → 19:00 宗教儀式","儀式中不能講話、不能滑手機"],
+       ["20:00","放天燈","每人 2 盞。先放再拍",1],
+       ["22:30","回寧曼 → Grab 回飯店","Grab 很難叫，走到大馬路再叫"]],
+   legs:[["早上：Grab 到柒遙寺","driving",["hotel","jetyot"]],
+         ["尼曼散步 → 金麵（步行）","walking",["jetyot","roast8ry","klay","maesai"]],
+         ["咖啡 → 集合點（步行）","walking",["maesai","ristr8to","barisotel"]],
+         ["22:30 回飯店","driving",["barisotel","hotel"]]],
+   near:["onenimman","khaosoinimman","tongtem","gingerfarm","cherngdoi","huenmuanjai","angkaew"],
+   far:["phalat","nawarat","phantao"],
+   tired:[],
+   note:"週二公休：KitiPanit、CHAWEE、Rasik、Redbox、Bo Sang、蘭納民俗館。沒去湄州大學的備案：傍晚到 [nawarat] 漂水燈，再去 [phantao] 看燈籠。"},
+
+  {id:"d6",dow:3,date:"11/25（三）",title:"河東早餐、市場買伴手禮、回家",sub:"全程在飯店附近走路：Wat Ket 在地早餐，過橋逛市場，吃最後一碗金麵，14:30 前回飯店。",img:IMG.ping,
+   facts:[["區域","飯店周邊（全程步行）"],["出發","15:00 前往機場"],["必買","青辣椒醬、泰北香腸、Siamaya 巧克力"]],
+   tl:[["07:30","早餐 [khajohn]","Wat Ket 在地早餐，飯店走路 15 分鐘"],
+       ["08:30","[watket]","吃完走過去"],
+       ["09:00","過橋到 [warorot]＋[lamyai]","一樓吃的、樓上衣服布料"],
+       ["10:30","[khagee] 買麵包","過河，賣完就收"],
+       ["11:30","最後一碗金麵 [islam]","或 [guayjub] 粿條捲、[kiti]；想吃好一點：[oxygen]（11:30 開）"],
+       ["12:30","回飯店整理行李、退房","寄放行李，再去 [makkha] 按摩 1 小時"],
+       ["15:00","前往清邁機場","國際線，15:15 前到",1],
+       ["17:15","JX1752 起飛","21:45 抵達桃園"]],
+   legs:[["早上：Wat Ket → 市場（步行）","walking",["hotel","khajohn","watket","warorot","lamyai"]],
+         ["麵包 → 金麵 → 飯店（步行）","walking",["lamyai","khagee","islam","hotel"]]],
+   near:["warorot","lamyai","islam","guayjub","kiti","oxygen","khagee","siamaya","brewginning","sanpakoi","naito","ekachan","panyo","makkha","lila"],
+   far:[],
+   tired:["makkha","hotelspa"],
+   note:"週三公休：Blackitch、Huen Muan Jai、Belén、Fahlanna 美術館、Kalm Village、MAIIAM、Early Owls、Charm Chao。"}
+
+];
+
+/* ---------- helpers ---------- */
+const HOTEL_Q="InterContinental Chiang Mai The Mae Ping";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const LL = id => id==="hotel"?HOTEL:P[id].ll;
+const QQ = id => { const q=id==="hotel"?HOTEL_Q:P[id].q; return /chiang ?mai/i.test(q)?q:q+", Chiang Mai"; };
+const NM = id => id==="hotel"?"飯店":short(P[id].n);
+function short(n){ return n.split(/（|\s(?=Wat\s[A-Z])|\s(?=Walking|Market)/)[0]; }
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function distTxt(p){ if(p.ll===HOTEL) return "飯店內"; const d=km(HOTEL,p.ll); return d<1.2?`離飯店走路約 ${Math.max(3,Math.round(d*1.3/4.8*60))} 分`:`離飯店 ${d.toFixed(1)} km`; }
+/* 路程估算：直線距離 ×1.3；步行 4.8 km/h；Grab 市區平均 22 km/h + 叫車 4 分 */
+function legEst(ids,mode){ let d=0; for(let i=1;i<ids.length;i++) d+=km(LL(ids[i-1]),LL(ids[i]))*1.3; const m = mode==="walking"? d/4.8*60 : d/22*60+4*(ids.length-1); return {d, m:Math.max(1,Math.round(m))}; }
+function dirURL(ids,mode){
+  const o=ids[0], dst=ids[ids.length-1], w=ids.slice(1,-1);
+  let u="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(QQ(o))+"&destination="+encodeURIComponent(QQ(dst))+"&travelmode="+mode;
+  if(w.length) u+="&waypoints="+w.map(id=>encodeURIComponent(QQ(id))).join("%7C");
+  return u;
+}
+const goURL = id => "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(QQ(id));
+const tlLink = id => { const p=P[id]; return p?`<a href="${M(p.q)}" target="_blank" rel="noopener">${esc(short(p.n))}</a>`:id; };
+const fill = s => esc(s).replace(/\[(\w+)\]/g,(_,id)=>tlLink(id));
+const firstId = s => { const m=/\[(\w+)\]/.exec(s); return m&&P[m[1]]?m[1]:null; };
+
+function card(id,dow){
+  const p=P[id]; if(!p) return "";
+  const off = dow!==undefined && p.x && p.x.includes(dow);
+  const th = p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith('${CAT[p.t].i}')">` : CAT[p.t].i;
+  const flags = [
+    off?`<span class="flag closed">這天公休</span>`:"",
+    p.top?`<span class="flag top">⭐ 推</span>`:"", p.hot?`<span class="flag">🔥 新／熱門</span>`:"", p.loc?`<span class="flag">🏠 在地人愛</span>`:""
+  ].join("");
+  return `<div class="place${off?" off":""}" data-t="${p.t}">
+    <a class="thumb" href="${M(p.q)}" target="_blank" rel="noopener" aria-label="${esc(p.n)} Google 地圖">${th}</a>
+    <div>
+      <a class="nm" href="${M(p.q)}" target="_blank" rel="noopener">${esc(p.n)}</a>
+      <div class="ds">${esc(p.d)}</div>
+      <div class="meta"><span class="tag" style="background:var(--c-${p.t})">${CAT[p.t].n}</span>
+        ${p.r?`<span class="rate">★ ${p.r}<span class="cnt">（${p.rc.toLocaleString()}）</span></span>`:""}${flags}</div>
+      <div class="meta hrs">${p.h?`🕒 ${esc(p.h)}`:""}${p.x?`・${p.x.map(d=>"週"+WD[d]).join("、")}休`:""}${p.h||p.x?"・":""}${distTxt(p)}</div>
+      <div class="acts"><a href="${goURL(id)}" target="_blank" rel="noopener">🧭 導航</a><a href="${M(p.q)}" target="_blank" rel="noopener">Google 地圖</a>${p.nomap?"":`<button type="button" data-loc="${id}">📍 小地圖</button>`}</div>
+    </div></div>`;
+}
+
+/* ---------- nav ---------- */
+document.getElementById("daynav").innerHTML =
+  `<a href="#mapsec">🗺️ 小地圖</a>` +
+  DAYS.map(d=>`<a href="#${d.id}" class="${d.hot?"hot":""}">${d.date.replace(/（(.)）/," $1")} ${({d1:"抵達",d2:"包車＋尼曼",d3:"市集＋古城",d4:"古城南＋河邊",d5:"天燈節",d6:"回家"})[d.id]}</a>`).join("") +
+  `<a href="#pocket">口袋名單</a>`;
+
+/* ---------- days ---------- */
+function routeBox(d){
+  return `<div class="route"><div class="route-h"><h3>🧭 路線導航</h3><button type="button" class="ghost" data-day="${d.id}">看路線地圖</button></div>
+  <p class="muted" style="margin:0 0 8px">每段點了就開 Google 地圖導航（手機會直接開 App）。時間是估的，Grab 以 App 為準。</p>
+  ${d.legs.map((l,i)=>{ const e=legEst(l[2],l[1]); const walk=l[1]==="walking";
+    return `<div class="leg"><div class="leg-top"><span class="mode ${walk?"walk":"car"}">${walk?"🚶 步行":"🚕 Grab"}</span><b>${esc(l[0])}</b></div>
+      <div class="stops">${l[2].map(id=>`<span>${esc(NM(id))}</span>`).join('<i>→</i>')}</div>
+      <div class="leg-bot"><span class="muted">約 ${e.m} 分・${e.d.toFixed(1)} km</span><a class="gobtn" href="${dirURL(l[2],l[1])}" target="_blank" rel="noopener">開始導航 ↗</a></div></div>`; }).join("")}
+  </div>`;
+}
+document.getElementById("days").innerHTML = DAYS.map(d=>{
+  const tabs=[["near","附近",d.near],["far","遠一點（30 分內）",d.far],["tired","累了／放鬆",d.tired]].filter(x=>x[2]&&x[2].length);
+  return `<section class="day" id="${d.id}">
+    <div class="day-head"><img src="${d.img}" alt="" onerror="this.remove()"><button class="mapbtn" type="button" data-day="${d.id}">🗺️ 今天的路線</button><div class="t">
+      <span class="date ${d.hot?"hot":""}">${d.date}</span><h2>${esc(d.title)}</h2><p>${esc(d.sub)}</p></div></div>
+    <div class="facts">${d.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join("")}</div>
+    <div class="cols">
+      <div><h3>主行程</h3><ol class="tl">${d.tl.map(r=>{ const g=firstId(r[1]); return `<li class="${r[3]?"key":""}"><div class="tm">${r[0]}</div><div><div class="what">${fill(r[1])}${g?` <a class="go" href="${goURL(g)}" target="_blank" rel="noopener" aria-label="導航到${esc(short(P[g].n))}">🧭</a>`:""}</div>${r[2]?`<div class="note">${fill(r[2])}</div>`:""}</div></li>`; }).join("")}</ol>
+      ${d.note?`<div class="alert" style="margin-top:6px"><span class="ic">📌</span><div>${fill(d.note)}</div></div>`:""}
+      ${routeBox(d)}</div>
+      <div><h3>備案</h3>
+        <div class="tabs">${tabs.map((t,i)=>`<button type="button" class="${i?"":"on"}" data-pane="${d.id}-${t[0]}">${t[1]}（${t[2].length}）</button>`).join("")}</div>
+        ${tabs.map((t,i)=>`<div class="pane ${i?"":"on"}" id="${d.id}-${t[0]}">${t[2].map(id=>card(id,d.dow)).join("")}</div>`).join("")}
+      </div>
+    </div></section>`;
+}).join("");
+
+document.querySelectorAll(".tabs").forEach(tb=>tb.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  tb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  tb.parentElement.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.pane));
+}));
+
+/* ---------- pocket ---------- */
+const order=["temple","food","dine","cafe","bar","market","relax","sight"];
+const ids=Object.keys(P).filter(id=>id!=="barisotel").sort((a,b)=>order.indexOf(P[a].t)-order.indexOf(P[b].t)||(P[b].top||0)-(P[a].top||0)||(P[b].r||0)-(P[a].r||0));
+const fl=document.getElementById("filters"), pl=document.getElementById("pocketList");
+fl.innerHTML=[["all","全部 "+ids.length],["top","⭐ 推薦"],["hot","🔥 新／熱門"],["loc","🏠 在地人愛"],...order.map(t=>[t,CAT[t].i+" "+CAT[t].n])].map((f,i)=>`<button type="button" data-f="${f[0]}" class="${i?"":"on"}">${f[1]}</button>`).join("");
+function showPocket(f){ pl.innerHTML=ids.filter(id=>{const p=P[id];return f==="all"||(f==="top"?p.top:f==="hot"?p.hot:f==="loc"?p.loc:p.t===f);}).map(id=>card(id)).join(""); }
+fl.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; fl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); showPocket(b.dataset.f);});
+showPocket("all");
+
+/* ---------- map ---------- */
+let map, layer, markers={}, curDay="all", curCat="all", meMarker;
+const routeIds = d => { const out=[]; d.legs.forEach(l=>l[2].forEach(id=>{ if(id!=="hotel"&&!out.includes(id)) out.push(id); })); return out; };
+const dayAll = d => { const s=new Set(routeIds(d)); d.tl.forEach(r=>(r[1]+r[2]).replace(/\[(\w+)\]/g,(_,id)=>{ if(P[id]) s.add(id); })); [...d.near,...d.far,...d.tired].forEach(id=>s.add(id)); return s; };
+const info=document.getElementById("mapInfo");
+
+function showInfo(id,num){
+  const p=P[id];
+  info.innerHTML=`<div class="mi-h">${num?`<span class="num" style="background:var(--c-${p.t})">${num}</span>`:`<span class="dot" style="background:var(--c-${p.t})"></span>`}<b>${esc(p.n)}</b></div>
+    <div class="mi-m">${CAT[p.t].i} ${CAT[p.t].n}${p.r?`・<span class="rate">★ ${p.r}</span>（${p.rc.toLocaleString()}）`:""}${p.h?`・🕒 ${esc(p.h)}`:""}${p.x?`・<span style="color:var(--bad)">${p.x.map(d=>"週"+WD[d]).join("、")}休</span>`:""}</div>
+    <div class="mi-d">${esc(p.d)}・${distTxt(p)}</div>
+    <div class="acts"><a href="${goURL(id)}" target="_blank" rel="noopener">🧭 導航過去</a><a href="${M(p.q)}" target="_blank" rel="noopener">Google 地圖</a></div>`;
+  info.classList.add("on");
+}
+function resetInfo(){
+  if(curDay==="all"){ info.innerHTML=`<div class="muted">點地圖上的圓點，這裡會顯示店名、評分、營業時間和導航按鈕。</div>`; }
+  else{ const d=DAYS.find(x=>x.id===curDay); const r=routeIds(d);
+    info.innerHTML=`<div class="mi-h"><b>${d.date} ${esc(d.title)}</b></div><div class="mi-d">數字是今天的順序：${r.map((id,i)=>`${i+1} ${esc(NM(id))}`).join("・")}。小點是備案。<a href="#${d.id}">看詳細行程與分段導航 ↓</a></div>`; }
+  info.classList.remove("on");
+}
+function numIcon(n,t,big){ return L.divIcon({className:"",html:`<span class="pin-num${big?" big":""}" style="background:${css("--c-"+t)}">${n}</span>`,iconSize:[26,26],iconAnchor:[13,13]}); }
+
+function drawMarkers(fit){
+  layer.clearLayers(); markers={};
+  const day = curDay==="all"?null:DAYS.find(d=>d.id===curDay);
+  const dow = day?day.dow:undefined;
+  const route = day?routeIds(day):[];
+  const allowed = day?dayAll(day):null;
+  if(day){
+    day.legs.forEach(l=>{ L.polyline(l[2].map(LL),{color:l[1]==="walking"?"#16a34a":"#2563eb",weight:3.5,opacity:.9,dashArray:l[1]==="walking"?"1 7":"10 8",lineCap:"round"}).addTo(layer); });
+  }
+  Object.keys(P).forEach(id=>{
+    const p=P[id]; if(p.nomap||p.ll===HOTEL) return;
+    if(allowed && !allowed.has(id)) return;
+    if(curCat!=="all" && p.t!==curCat) return;
+    const off = dow!==undefined && p.x && p.x.includes(dow);
+    const n = route.indexOf(id);
+    let m;
+    if(n>=0){ m=L.marker(p.ll,{icon:numIcon(n+1,p.t,1),zIndexOffset:500}); }
+    else m=L.circleMarker(p.ll,{radius:day?5:(p.top?8:6),color:"#fff",weight:1.5,fillColor:css("--c-"+p.t),fillOpacity:off?.25:(day?.55:.95)});
+    m.on("click",()=>showInfo(id,n>=0?n+1:0));
+    m.addTo(layer); markers[id]=m;
+  });
+  if(fit){
+    if(day){ const pts=route.map(id=>P[id].ll).concat([HOTEL]); map.fitBounds(L.latLngBounds(pts),{padding:[24,24],maxZoom:16}); }
+    else map.setView([18.7895,98.9875],14);
+  }
+}
+function initMap(){
+  if(!window.L){ document.getElementById("map").innerHTML='<p style="padding:20px">地圖載入失敗（需要網路）。各地點仍可點 Google 地圖。</p>'; return; }
+  map=L.map("map",{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView([18.7895,98.9875],14);
+  const E="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  L.tileLayer(E+"World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,maxNativeZoom:16,attribution:"© Esri, © OpenStreetMap contributors"}).addTo(map);
+  L.tileLayer(E+"World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,maxNativeZoom:16}).addTo(map);
+  map.setMaxZoom(18);
+  L.polygon([[18.7955,98.9805],[18.7955,98.9940],[18.7817,98.9940],[18.7817,98.9805]],{color:"#b8621b",weight:1.5,opacity:.5,fill:true,fillColor:"#e9b44c",fillOpacity:.12,interactive:false}).addTo(map);
+  L.marker([18.7955,98.9805],{icon:L.divIcon({className:"",html:'<span class="oldcity">古城</span>',iconSize:[40,18],iconAnchor:[0,20]}),interactive:false}).addTo(map);
+  L.marker(HOTEL,{icon:L.divIcon({className:"",html:'<span class="pin-hotel">🏨</span>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000}).addTo(map)
+    .on("click",()=>{ info.innerHTML=`<div class="mi-h"><b>美平洲際酒店（住）</b></div><div class="acts"><a href="${goURL("hotel")}" target="_blank" rel="noopener">🧭 導航回飯店</a></div>`; info.classList.add("on"); });
+  // 我的位置
+  const Me=L.Control.extend({onAdd(){ const b=L.DomUtil.create("button","mapctlbtn"); b.type="button"; b.textContent="📍 我在哪"; L.DomEvent.disableClickPropagation(b);
+    b.onclick=()=>map.locate({setView:true,maxZoom:16}); return b; }});
+  new Me({position:"topright"}).addTo(map);
+  map.on("locationfound",e=>{ if(meMarker) map.removeLayer(meMarker); meMarker=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).addTo(map); });
+  map.on("locationerror",()=>alert("拿不到位置。請允許瀏覽器使用定位（網頁要用 https 開）。"));
+  layer=L.layerGroup().addTo(map);
+  drawMarkers(false); resetInfo();
+}
+const dayChips=document.getElementById("mapDays"), catChips=document.getElementById("mapCats");
+dayChips.innerHTML=[["all","全部"],...DAYS.map(d=>[d.id,d.date.replace(/（(.)）/," $1")])].map((x,i)=>`<button type="button" data-d="${x[0]}" class="${i?"":"on"}">${x[1]}</button>`).join("");
+catChips.innerHTML=[`<button type="button" data-c="all" class="on">所有類別</button>`,...order.map(t=>`<button type="button" data-c="${t}"><span class="dot" style="background:var(--c-${t})"></span>${CAT[t].n}</button>`)].join("");
+function pickDay(d){ curDay=d; dayChips.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.d===d)); if(map){ drawMarkers(true); resetInfo(); } }
+dayChips.addEventListener("click",e=>{const b=e.target.closest("button"); if(b) pickDay(b.dataset.d);});
+catChips.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; curCat=b.dataset.c; catChips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); if(map){ drawMarkers(false); resetInfo(); }});
+
+document.addEventListener("click",e=>{
+  const loc=e.target.closest("[data-loc]"), day=e.target.closest("[data-day]");
+  if(loc){ const id=loc.dataset.loc;
+    if(curCat!=="all"&&curCat!==P[id].t){ curCat="all"; catChips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.c==="all")); }
+    if(curDay!=="all"&&!dayAll(DAYS.find(d=>d.id===curDay)).has(id)) pickDay("all"); else if(map) drawMarkers(false);
+    document.getElementById("mapsec").scrollIntoView({behavior:"smooth"});
+    if(map&&markers[id]){ map.setView(P[id].ll,16); const d=curDay==="all"?null:DAYS.find(x=>x.id===curDay); const n=d?routeIds(d).indexOf(id):-1; showInfo(id,n>=0?n+1:0); }
+  }
+  if(day){ pickDay(day.dataset.day); document.getElementById("mapsec").scrollIntoView({behavior:"smooth"}); }
+});
+
+initMap();
+
+/* nav highlight */
+const navLinks=[...document.querySelectorAll("#daynav a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id)); }),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll(".day,#pocket,#mapsec").forEach(s=>io.observe(s));
+
+/* theme */
+const root=document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+try{ const t=localStorage.getItem("cm-theme"); if(t){ root.dataset.theme=t; if(map) drawMarkers(false); } }catch(e){}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try{ localStorage.setItem("cm-theme",root.dataset.theme); }catch(e){}
+  if(map) drawMarkers(false);
+});
+</script>
+</body>
+</html>
