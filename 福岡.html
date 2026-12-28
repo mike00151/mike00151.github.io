@@ -320,7 +320,7 @@
           <!-- 遊戲 HUD 頂列：像素藥水與寶石 -->
           <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-dashed border-[#c9a87c] pb-3 mb-4">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-1 bg-[#3b2210] text-[#f5e6c8] text-[10px] sm:text-xs font-pixel-en tracking-wider">KYUSHU v14</span>
+              <span class="px-2 py-1 bg-[#3b2210] text-[#f5e6c8] text-[10px] sm:text-xs font-pixel-en tracking-wider">KYUSHU v15</span>
               <span class="text-xs font-bold text-[#6b4b32]">2026/12/30 – 2027/01/06</span>
             </div>
             <!-- 寶可夢精靈球與夥伴狀態列 -->
@@ -457,7 +457,7 @@
 
   <footer class="forest-floor relative z-10 py-10 mt-10 text-center text-xs text-[#c7d9cf] border-t-4 border-[#2b4235]">
     <p class="font-pixel-en text-xs text-[#f6c453] mb-2">KYUSHU QUEST 2026–2027 · COMPLETE</p>
-    <p class="font-body">九州跨年 8 天 7 夜點陣旅行手冊 (v14) · 點陣圖來源：pokemondb.net</p>
+    <p class="font-body">九州跨年 8 天 7 夜點陣旅行手冊 (v15) · 點陣圖來源：pokemondb.net</p>
   </footer>
 
   <script>
@@ -1158,20 +1158,49 @@
         id: 'day8',
         dayLabel: 'DAY 08',
         date: '2027 / 01 / 06（三）返程日',
-        title: '福岡市區悠閒收尾・滿載返台',
-        subtitle: '1/6 週三平日，櫛田神社、川端通商店街與博多站所有名店皆正常營業。',
+        title: '博多百年藏清酒・冬季烤牡蠣・滿載返台',
+        subtitle: '1/6 週三平日，上午試飲冬季新酒、中午港邊炭火烤牡蠣，下午悠閒參拜後去機場。',
         hotel: { name: '返抵台灣桃園國際機場 T1', query: '桃園國際機場第一航廈', note: '星宇航空 JX841 19:10 → 20:50' },
         accent: 'border-ink',
         timeline: [
           {
             type: 'spot',
-            time: '上午–15:30',
+            time: '10:00–11:15',
+            hours: '01/06 10:00–17:00 營業（免費＆付費試飲）',
+            title: '博多百年藏（石藏酒造）清酒試飲＆買酒',
+            desc: '國家登錄有形文化財的百年酒造。1 月正好是冬季新酒（鮮榨生原酒）季節，試喝到喜歡的可以直接買整瓶塞行李箱帶回台灣（記得用衣物包好防撞）。',
+            links: [
+              { label: '博多百年藏（石藏酒造）', query: '博多百年蔵 石蔵酒造' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: '計程車 / 西鐵巴士',
+            route: '博多百年藏 → Bayside Place 博多（灣邊廣場）',
+            duration: '約 10–15 分鐘',
+            fare: '計程車約 ¥1,000–1,300 / 巴士 ¥260',
+            note: '從酒造直接搭計程車到海邊最省力；也可走回博多站搭巴士前往ベイサイドプレイス博多。'
+          },
+          {
+            type: 'spot',
+            time: '11:45–13:30',
+            hours: '冬季限定牡蠣小屋（約 11:00–21:00）',
+            title: 'Bayside Place 博多「冬季限定・牡蠣小屋」午餐',
+            desc: '在港邊用炭火現烤當季肥美的九州產真牡蠣，現場也有扇貝、鮮蝦、烤飯糰與清酒/啤酒。建議把怕髒的外套收好，避免噴汁與炭火味。',
+            links: [
+              { label: 'Bayside Place 博多', query: 'ベイサイドプレイス博多' }
+            ]
+          },
+          {
+            type: 'spot',
+            time: '13:45–15:30',
             hours: '01/06 櫛田神社 04:00–22:00（1/1–1/7 24H 開放）',
-            title: '櫛田神社・川端通商店街悠閒收尾',
-            desc: '退房後將行李寄放於飯店櫃台，散步至博多總鎮守「櫛田神社」參拜（1/1–1/7 期間還可抽正月限定福籤），再逛川端通商店街吃碗拉麵或紅豆湯。',
+            title: '櫛田神社・川端通商店街 ＆ 住吉酒販立飲',
+            desc: '吃完牡蠣回到中洲川端／祇園一帶散步消食、去櫛田神社抽正月限定福籤；若還想喝最後一杯，可順路到博多站地下的「住吉酒販」立飲角。',
             links: [
               { label: '櫛田神社', query: '櫛田神社 福岡' },
-              { label: '川端通商店街', query: '川端通商店街 福岡' }
+              { label: '川端通商店街', query: '川端通商店街 福岡' },
+              { label: '住吉酒販 博多駅店', query: '住吉酒販 博多駅店' }
             ]
           },
           {
@@ -1180,14 +1209,14 @@
             route: '福岡全日空皇冠假日酒店 → 福岡機場國際線航廈',
             duration: '約 15–20 分鐘',
             fare: '計程車約 ¥1,500–2,000 / 巴士 ¥400–600',
-            note: '建議 16:00 回飯店領取行李並出發，16:30 前抵達國際線航廈辦理報到。'
+            note: '建議 15:30–16:00 回飯店領取行李並出發，16:30 前抵達國際線航廈辦理報到。'
           },
           {
             type: 'spot',
             time: '19:10–20:50',
             hours: '國際線免稅店營業至末班機起飛',
             title: '星宇航空 JX841 福岡 FUK → 台北 TPE T1',
-            desc: '飛行約 2 小時 40 分，帶著滿滿跨年回憶平安返家。',
+            desc: '飛行約 2 小時 40 分，帶著滿滿跨年回憶與清酒戰利品平安返家。',
             links: [{ label: '福岡機場國際線航廈', query: '福岡機場國際線航廈' }]
           }
         ],
@@ -1573,6 +1602,8 @@
       if (title.includes('星野集團界 由布院')) return { name: '謝米', src: 'https://img.pokemondb.net/sprites/black-white/normal/shaymin-land.png' };
       if (title.includes('金鱗湖')) return { name: '呆呆獸', src: 'https://img.pokemondb.net/sprites/black-white/normal/slowpoke.png' };
       if (title.includes('最後補貨')) return { name: '喵喵', src: 'https://img.pokemondb.net/sprites/black-white/normal/meowth.png' };
+      if (title.includes('博多百年藏')) return { name: '壺壺', src: 'https://img.pokemondb.net/sprites/black-white/normal/shuckle.png' };
+      if (title.includes('牡蠣小屋')) return { name: '大舌貝', src: 'https://img.pokemondb.net/sprites/black-white/normal/shellder.png' };
       if (title.includes('櫛田神社')) return { name: '皮卡丘', src: 'https://img.pokemondb.net/sprites/black-white/normal/pikachu.png' };
       if (title.includes('星宇航空 JX841')) return { name: '波克基斯', src: 'https://img.pokemondb.net/sprites/black-white/normal/togekiss.png' };
       return null;
