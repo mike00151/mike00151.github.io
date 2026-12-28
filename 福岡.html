@@ -3,512 +3,1855 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>九州跨年 8 天 7 夜旅遊全攻略（12/30–01/06）</title>
+  <title>KYUSHU QUEST 2026–2027｜九州跨年 8 天 7 夜點陣 RPG 旅行手冊</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Pixel + Traditional Chinese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; color: #1e293b; }
-    .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%); }
-    .day-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .day-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08); }
-    .badge-backup { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-transit { background-color: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .timeline-line { border-left: 2px dashed #cbd5e1; }
-    @media print { .no-print { display: none; } body { background: white; } .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #e2e8f0; } }
+    :root {
+      --bg-forest: #16201c;
+      --bg-forest-light: #213029;
+      --wood-dark: #3b2210;
+      --wood-mid: #6e4223;
+      --wood-light: #9e653a;
+      --wood-trim: #c98f5b;
+      --parchment: #f5e6c8;
+      --parchment-dim: #e8d2a6;
+      --parchment-card: #fbf3e2;
+      --ink-brown: #3a210f;
+      --ink-muted: #6b4b32;
+      --accent-red: #d9463e;
+      --accent-blue: #3b82d6;
+      --accent-cyan: #38b2ac;
+      --accent-green: #48bb78;
+      --accent-gold: #e6a82e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-forest);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(72, 187, 120, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 88% 12%, rgba(230, 168, 46, 0.08) 0%, transparent 22%),
+        linear-gradient(to bottom, #131c18 0%, #1b2822 45%, #16211c 100%);
+      color: var(--ink-brown);
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      scroll-behavior: smooth;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Pixel dot stars overlay */
+    .pixel-sky::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(#f5e6c8 1px, transparent 1px),
+        radial-gradient(#9ae6b4 1px, transparent 1px);
+      background-size: 96px 96px, 144px 144px;
+      background-position: 10px 20px, 50px 70px;
+      opacity: 0.14;
+      z-index: 0;
+    }
+
+    .font-pixel-en {
+      font-family: 'Press Start 2P', monospace;
+    }
+    .font-pixel-zh {
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+    }
+    .font-body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    /* 經典點陣木框 + 羊皮紙面板 (靈感來自附圖) */
+    .pixel-parchment {
+      background-color: var(--parchment);
+      border: 4px solid var(--wood-mid);
+      box-shadow:
+        0 0 0 4px var(--wood-dark),
+        inset 0 0 0 3px var(--wood-trim),
+        inset 0 0 0 6px var(--parchment-dim),
+        8px 8px 0 0 rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .pixel-wood {
+      background-color: var(--wood-mid);
+      border: 4px solid var(--wood-light);
+      box-shadow:
+        0 0 0 4px var(--wood-dark),
+        inset 0 0 0 3px #4e2d16,
+        6px 6px 0 0 rgba(0, 0, 0, 0.42);
+      color: #fdf2d8;
+    }
+
+    .pixel-wood-inset {
+      background-color: #4f2e17;
+      border: 3px solid #2e190b;
+      box-shadow: inset 2px 2px 0 rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.08);
+    }
+
+    .pixel-card {
+      background-color: var(--parchment-card);
+      border: 3px solid var(--wood-mid);
+      box-shadow: 3px 3px 0 0 rgba(58, 33, 15, 0.25);
+    }
+
+    .pixel-transit {
+      background-color: #dceef7;
+      border: 3px solid #2d6a8e;
+      box-shadow: 3px 3px 0 0 rgba(28, 70, 96, 0.28);
+      color: #163a4f;
+    }
+
+    .pixel-event {
+      background-color: #ede6f7;
+      border: 3px solid #6b4e9e;
+      box-shadow: 3px 3px 0 0 rgba(67, 45, 108, 0.25);
+      color: #2f1f4d;
+    }
+
+    .pixel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.78rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fdf2d8;
+      background-color: var(--wood-mid);
+      border: 2px solid var(--wood-dark);
+      box-shadow: inset -2px -2px 0 #472813, inset 2px 2px 0 var(--wood-trim), 2px 2px 0 rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+      text-decoration: none;
+    }
+    .pixel-btn:hover {
+      background-color: #82502c;
+    }
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: inset 2px 2px 0 #472813;
+    }
+
+    .pixel-btn-gold {
+      background-color: #c9861f;
+      box-shadow: inset -2px -2px 0 #8f5c0e, inset 2px 2px 0 #f7c96b, 2px 2px 0 rgba(0,0,0,0.35);
+      color: #2d1803;
+    }
+    .pixel-btn-gold:hover {
+      background-color: #dca036;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-brown);
+      background-color: #fdf6e7;
+      border: 2px solid var(--wood-mid);
+      box-shadow: 2px 2px 0 rgba(58, 33, 15, 0.25);
+      text-decoration: none;
+      transition: all 0.1s ease;
+    }
+    .map-btn:hover {
+      background-color: var(--wood-mid);
+      color: #fdf2d8;
+    }
+
+    .stage-pill {
+      background-color: #4f2e17;
+      color: #e8d2a6;
+      border: 2px solid var(--wood-dark);
+      box-shadow: inset 2px 2px 0 #784826, 2px 2px 0 rgba(0,0,0,0.35);
+      padding: 0.35rem 0.72rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.1s ease;
+    }
+    .stage-pill:hover {
+      background-color: #6e4223;
+      color: #fff;
+    }
+    .stage-pill.active {
+      background-color: #e6a82e;
+      color: #2c1706;
+      box-shadow: inset 2px 2px 0 #fbe09c, 2px 2px 0 rgba(0,0,0,0.4);
+    }
+
+    details.area-drawer > summary {
+      list-style: none;
+    }
+    details.area-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.area-drawer[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .chevron-icon {
+      transition: transform 0.15s ease;
+    }
+
+    /* Pokémon Sprite Pixel-Art Float */
+    @keyframes pokeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .poke-sprite {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+    }
+    .poke-sprite-hero {
+      animation: pokeFloat 2.4s steps(2, end) infinite;
+    }
+    .poke-accent-wrap {
+      float: right;
+      margin: -0.25rem 0 0.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .poke-accent {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+      animation: pokeFloat 2.8s steps(2, end) infinite;
+    }
+    .poke-accent-sm {
+      width: 44px;
+      height: 44px;
+    }
+    .pokeball-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: #2b292c;
+      color: #f8f8f0;
+      border: 2px solid #181818;
+      box-shadow: inset 0 2px 0 #4f4b52, 2px 2px 0 rgba(0,0,0,0.35);
+      padding: 0.2rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .pixel-art {
+      image-rendering: pixelated;
+    }
+
+    /* Forest grass bottom bar */
+    .forest-floor {
+      background-image:
+        linear-gradient(to top, #0f1714 0%, #1d3528 60%, transparent 100%);
+    }
+
+
+    .sub-tab-btn {
+      padding: 0.32rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 2px solid #5c361b;
+      background-color: #f5e6c8;
+      color: #4e3119;
+      box-shadow: 2px 2px 0 rgba(58, 33, 15, 0.22);
+      cursor: pointer;
+      transition: all 0.08s ease;
+      white-space: nowrap;
+    }
+    .sub-tab-btn:hover {
+      background-color: #ebd09e;
+    }
+    .sub-tab-btn.active {
+      background-color: #5c361b;
+      color: #f6c453;
+      box-shadow: inset 2px 2px 0 #3b2210;
+    }
+    .sub-tab-btn.active-event {
+      background-color: #4b2d80;
+      border-color: #311a5c;
+      color: #fff;
+      box-shadow: inset 2px 2px 0 #26124a;
+    }
+    .sub-tab-panel {
+      display: none;
+    }
+    .sub-tab-panel.active {
+      display: block;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000 !important; }
+      .pixel-parchment { box-shadow: none !important; border: 2px solid #333 !important; break-inside: avoid; }
+      .day-article { display: block !important; margin-bottom: 1.5rem; }
+      details.area-drawer > .drawer-content { display: block !important; }
+    }
   </style>
 </head>
-<body class="antialiased">
+<body class="pixel-sky relative">
 
-  <!-- Hero Section -->
-  <header class="hero-gradient text-white py-12 px-4 sm:px-6 lg:px-8 shadow-lg">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold tracking-wider mb-3 border border-amber-300/30">
-            KYUSHU NEW YEAR ITINERARY · 2026–2027
-          </span>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">九州跨年 8 天 7 夜深度旅遊全攻略</h1>
-          <p class="mt-2 text-blue-100 text-base sm:text-lg">
-            2026/12/30（三）– 2027/01/06（三）｜福岡・門司港・小倉・糸島・熊本・由布院
+  <!-- 頂部像素森林裝飾列 -->
+  <div class="w-full overflow-hidden no-print opacity-80 select-none pointer-events-none" style="height: 28px; background: repeating-linear-gradient(90deg, #1b2d24 0 16px, #233b2e 16px 32px, #15221c 32px 48px);"></div>
+
+  <!-- Hero 遊戲主畫面 (雙欄 RPG 介面) -->
+  <header class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左欄：主羊皮紙標題框 (上面坐著像素柯基！) -->
+      <div class="lg:col-span-8 relative">
+        <div class="pixel-parchment p-5 sm:p-7">
+          <!-- 遊戲 HUD 頂列：像素藥水與寶石 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-dashed border-[#c9a87c] pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-1 bg-[#3b2210] text-[#f5e6c8] text-[10px] sm:text-xs font-pixel-en tracking-wider">KYUSHU v13</span>
+              <span class="text-xs font-bold text-[#6b4b32]">2026/12/30 – 2027/01/06</span>
+            </div>
+            <!-- 寶可夢精靈球與夥伴狀態列 -->
+            <div class="flex items-center gap-2" title="KYUSHU DEX · 8 隻每日夥伴">
+              <img src="https://img.pokemondb.net/sprites/items/poke-ball.png" alt="Poke Ball" class="poke-sprite w-6 h-6" />
+              <img src="https://img.pokemondb.net/sprites/items/great-ball.png" alt="Great Ball" class="poke-sprite w-6 h-6" />
+              <img src="https://img.pokemondb.net/sprites/items/ultra-ball.png" alt="Ultra Ball" class="poke-sprite w-6 h-6" />
+              <img src="https://img.pokemondb.net/sprites/items/premier-ball.png" alt="Premier Ball" class="poke-sprite w-6 h-6" />
+            </div>
+          </div>
+
+          <h1 class="font-pixel-en text-lg sm:text-2xl text-[#3a210f] leading-snug tracking-tight">
+            KYUSHU QUEST · 2026–2027
+          </h1>
+          <div class="font-pixel-zh text-2xl sm:text-3xl font-bold text-[#8c4319] mt-1">
+            九州跨年 8 天 7 夜・點陣旅行手冊
+          </div>
+          <p class="font-body text-xs sm:text-sm text-[#4e3119] mt-3 leading-relaxed">
+            全地圖任務與備案皆已針對 <b>2026/12/30–2027/01/06 日本年末年始營業公告</b> 實查完成（已排除大丸 1/1–1/2 休館、伊都菜彩 1/1–1/3 休、勝烈亭 12/31–1/2 休、由布院辻馬車 1/1 起冬季停駛）。點擊下方道具按鈕即可開啟地圖或展開隱藏支線備案！
           </p>
-        </div>
-        <div class="flex flex-wrap gap-2 no-print">
-          <button onclick="window.print()" class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-sm font-medium transition backdrop-blur-sm">
-            🖨️ 列印 / 存成 PDF
-          </button>
+
+          <!-- 按鈕區 -->
+          <div class="flex flex-wrap gap-2.5 mt-5 no-print">
+            <button onclick="window.print()" class="pixel-btn pixel-btn-gold">
+              🖨 列印 / 存 PDF
+            </button>
+            <button onclick="toggleAllDrawers(true)" class="pixel-btn">
+              [+] 展開所有支線備案
+            </button>
+            <button onclick="toggleAllDrawers(false)" class="pixel-btn">
+              [-] 收合所有支線備案
+            </button>
+            <a href="#checklist" class="pixel-btn">
+              🎒 隨身道具清單
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Quick Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-          <div class="text-blue-200 text-xs">去程航班</div>
-          <div class="font-bold text-lg mt-1">JX840 星宇航空</div>
-          <div class="text-xs text-blue-100">12/30 14:45 → 18:00</div>
+      <!-- 右欄：深木色狀態面板 (致敬附圖右側 SUBSCRIBE 框) -->
+      <div class="lg:col-span-4 pixel-wood p-4 sm:p-5 space-y-3">
+        <div class="text-center border-b-2 border-[#3b2210] pb-2">
+          <div class="font-pixel-en text-xs tracking-widest text-[#f6c453]">PLAYER STATUS</div>
+          <div class="text-xs text-[#e8d2a6] mt-1">PARTY: 2P</div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-          <div class="text-blue-200 text-xs">回程航班</div>
-          <div class="font-bold text-lg mt-1">JX841 星宇航空</div>
-          <div class="text-xs text-blue-100">01/06 19:10 → 20:50</div>
+
+        <div class="pixel-wood-inset p-3 text-xs space-y-1.5">
+          <div class="font-bold text-[#f6c453] flex items-center justify-between">
+            <span>✈ 星宇航空往返</span>
+            <span class="font-pixel-en text-[10px]">TPE⇄FUK</span>
+          </div>
+          <div class="flex justify-between text-[#fdf2d8]"><span>去程 JX840</span><span>12/30 14:45→18:00</span></div>
+          <div class="flex justify-between text-[#fdf2d8]"><span>回程 JX841</span><span>01/06 19:10→20:50</span></div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-          <div class="text-blue-200 text-xs">跨年約會晚餐</div>
-          <div class="font-bold text-lg mt-1">on A TABLE</div>
-          <div class="text-xs text-amber-200">12/31 19:00</div>
+
+        <div class="pixel-wood-inset p-3 text-xs space-y-1">
+          <div class="font-bold text-[#ff9e9b] flex items-center justify-between">
+            <span>★ 12/31 跨年晚餐</span>
+            
+          </div>
+          <div class="font-bold text-[#fff]">GRANADA SUITE on A TABLE</div>
+          <div class="text-[#e8d2a6]">12/31（四）19:00 · 2 名</div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-          <div class="text-blue-200 text-xs">觀光列車</div>
-          <div class="font-bold text-lg mt-1">由布院之森 5/2 號</div>
-          <div class="text-xs text-blue-100">01/03 去 · 01/05 回</div>
+
+        <div class="pixel-wood-inset p-3 text-xs space-y-1.5">
+          <div class="font-bold text-[#7ce0a5]">🚂 由布院之森（指定席）</div>
+          <div class="flex justify-between text-[#fdf2d8]"><span>5 號（第 6 月台）</span><span>01/03 14:38→16:50</span></div>
+          <div class="flex justify-between text-[#fdf2d8]"><span>2 號（回博多）</span><span>01/05 12:01→14:19</span></div>
         </div>
       </div>
+
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
-  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
-    <div class="max-w-6xl mx-auto px-4 overflow-x-auto">
-      <div class="flex space-x-1 sm:space-x-2 py-3 text-sm font-medium whitespace-nowrap">
-        <a href="#overview" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700">📌 總覽與交通票價</a>
-        <a href="#day1" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">12/30 抵達</a>
-        <a href="#day2" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">12/31 門司港/小倉</a>
-        <a href="#day3" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/01 糸島包車</a>
-        <a href="#day4" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/02 熊本</a>
-        <a href="#day5" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/03 由布院</a>
-        <a href="#day6" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/04 溫泉慢活</a>
-        <a href="#day7" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/05 回博多</a>
-        <a href="#day8" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 text-blue-700">01/06 返程</a>
-      </div>
+  <!-- 黏性關卡選擇器 (Stage Selector) -->
+  <nav class="sticky top-0 z-40 no-print bg-[#1a2621]/95 backdrop-blur border-y-4 border-[#3b2210] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
+      <span class="font-pixel-en text-[10px] text-[#f6c453] shrink-0 mr-1">STAGE:</span>
+      <button onclick="filterDay('all')" data-filter="all" class="stage-pill active">ALL (8)</button>
+      <button onclick="filterDay('day1')" data-filter="day1" class="stage-pill">D1 12/30 抵達</button>
+      <button onclick="filterDay('day2')" data-filter="day2" class="stage-pill">D2 12/31 門司港</button>
+      <button onclick="filterDay('day3')" data-filter="day3" class="stage-pill">D3 01/01 糸島</button>
+      <button onclick="filterDay('day4')" data-filter="day4" class="stage-pill">D4 01/02 熊本</button>
+      <button onclick="filterDay('day5')" data-filter="day5" class="stage-pill">D5 01/03 由布院</button>
+      <button onclick="filterDay('day6')" data-filter="day6" class="stage-pill">D6 01/04 慢活</button>
+      <button onclick="filterDay('day7')" data-filter="day7" class="stage-pill">D7 01/05 回博多</button>
+      <button onclick="filterDay('day8')" data-filter="day8" class="stage-pill">D8 01/06 返程</button>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
 
-    <!-- Overview & Transit Matrix -->
-    <section id="overview" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-      <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2 mb-4">
-        <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
-        區域間交通方式、時間與票價總表
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-              <th class="p-3 font-semibold">移動區間</th>
-              <th class="p-3 font-semibold">建議交通工具 / 車種</th>
-              <th class="p-3 font-semibold">單程時間</th>
-              <th class="p-3 font-semibold">參考票價（大人單程）</th>
-              <th class="p-3 font-semibold">備註與班距</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">福岡機場國際線 ↔ 博多站</td>
-              <td class="p-3">直達接駁巴士 / 免費接駁至國內線轉地鐵</td>
-              <td class="p-3">約 15–20 分鐘</td>
-              <td class="p-3">巴士 ¥400–600 / 地鐵 ¥260</td>
-              <td class="p-3 text-slate-500">行李多建議搭國際線直達巴士；地鐵班距 4–8 分</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">博多站 ↔ 中洲川端站</td>
-              <td class="p-3">福岡地鐵機場線（空港線）</td>
-              <td class="p-3">約 3 分鐘（2 站）</td>
-              <td class="p-3">¥210</td>
-              <td class="p-3 text-slate-500">班距 4–8 分，可刷 IC 卡（Suica/ICOCA）</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">博多站 ↔ 小倉站</td>
-              <td class="p-3">JR 特急音速號 (Sonic) / きらめき</td>
-              <td class="p-3">約 40–50 分鐘</td>
-              <td class="p-3">自由席 ¥2,110 / 指定席 ¥2,640</td>
-              <td class="p-3 text-slate-500">班次密集；普通/快速列車約 65–85 分</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">小倉站 ↔ 門司港站</td>
-              <td class="p-3">JR 鹿兒島本線（普通/快速）</td>
-              <td class="p-3">約 12–15 分鐘</td>
-              <td class="p-3">¥280（IC 卡/一般票）</td>
-              <td class="p-3 text-slate-500">免轉乘，班次頻繁，若接續新幹線可更省時</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">博多站 ↔ 熊本站</td>
-              <td class="p-3">九州新幹線（瑞穗/櫻花/燕子號）</td>
-              <td class="p-3">約 32–40 分鐘</td>
-              <td class="p-3">自由席約 ¥4,700 / 指定席約 ¥5,230</td>
-              <td class="p-3 text-slate-500">直達最快！比 JR 在來線省超過 1 小時</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">博多站 ↔ 由布院站</td>
-              <td class="p-3">JR 特急「由布院之森」5號 / 2號</td>
-              <td class="p-3">約 2 小時 12–18 分</td>
-              <td class="p-3">已預訂全車指定席</td>
-              <td class="p-3 text-slate-500">1/3 表定博多第 6 月台 14:38 發車</td>
-            </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3 font-medium">門司港 ↔ 下關唐戶市場</td>
-              <td class="p-3">關門連絡船（渡輪）</td>
-              <td class="p-3">約 5 分鐘</td>
-              <td class="p-3">大人單程 ¥400（來回 ¥800）</td>
-              <td class="p-3 text-slate-500">從門司港碼頭發船，橫越關門海峽</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- 冒險避坑提示框 -->
+    <section class="pixel-wood p-4 sm:p-5">
+      <div class="font-bold text-[#f6c453] text-sm mb-2.5 flex items-center gap-2">
+        <span>⚠</span> <span>2026–2027 年末年始防踩雷公告（已同步更新至各關卡）</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-body leading-relaxed">
+        <div class="pixel-wood-inset p-2.5">
+          <b class="text-[#ffd27d]">12/31 除夕縮短：</b>百貨多數 18:00 關門，門司港展望室開至 22:00；櫛田神社 23:00 除夜祭。
+        </div>
+        <div class="pixel-wood-inset p-2.5">
+          <b class="text-[#ffd27d]">01/01 元旦排雷：</b>伊都菜彩 1/1–1/3 休、又一鹽休；博多運河城與 LaLaport 福岡元旦正常開。
+        </div>
+        <div class="pixel-wood-inset p-2.5">
+          <b class="text-[#ffd27d]">01/02 初賣與公休：</b>大丸 1/1–1/2 休（1/3 開賣）；岩田屋/三越/博多阪急 1/2 10:00 初賣。
+        </div>
+        <div class="pixel-wood-inset p-2.5">
+          <b class="text-[#ffd27d]">01/04–06 全面恢復：</b>由布院辻馬車 1/1 起冬季停駛（改推租借腳踏車）；其餘名店全面正常營業。
+        </div>
       </div>
     </section>
 
-    <!-- Day 1 -->
-    <article id="day1" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-800 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-amber-300 tracking-wider">DAY 1 · 12/30（三）</span>
-          <h3 class="text-xl font-bold">抵達福岡・入住博多站樞紐</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：福岡全日空皇冠假日酒店</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4 relative">
-            <div>
-              <div class="text-sm font-bold text-blue-700">14:45–18:00｜台北 T1 → 福岡 FUK（國際線航廈）</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭乘星宇航空 JX840，飛行約 2 小時 15 分。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">18:45–19:30｜前往飯店辦理入住</div>
-              <p class="text-sm text-slate-600 mt-0.5">建議由國際線搭乘直達巴士（約 15–20 分鐘）至博多站，步行約 5 分鐘即可抵達福岡全日空皇冠假日酒店。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">20:00 後｜博多站周邊晚餐與宵夜採買</div>
-              <p class="text-sm text-slate-600 mt-0.5">可至 KITTE 博多 9F 吃「博多牛腸鍋 大山」或博多一番街「TANYA 博多」烤牛舌；回飯店前可在 Ming 買盒「努努雞」當宵夜。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（若班機延誤或疲累）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>餐廳排隊太久</b>：改去博多站地下街「博多麺街道」拉麵或直接買飯店旁超商熱食回房休息。</li>
-              <li><b>想早點補眠</b>：放棄逛百貨，21:00 前於站前藥妝店簡單採買即回飯店。</li>
-            </ul>
-          </div>
-          <div class="badge-transit rounded-xl p-3 text-xs">
-            <b>🚕 交通小撇步：</b> 國際線航廈拖行李搭計程車到博多站也僅約 ¥1,500–2,000（約 15 分鐘），兩人分攤非常輕鬆。
-          </div>
-        </div>
-      </div>
-    </article>
+    <!-- 8 天關卡卡片容器 -->
+    <div id="daysContainer" class="space-y-10"></div>
 
-    <!-- Day 2 -->
-    <article id="day2" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-blue-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+    <!-- 隨身道具清單 (Inventory Checklist) -->
+    <section id="checklist" class="pixel-parchment p-5 sm:p-7">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b-4 border-dashed border-[#c9a87c] pb-4 mb-5">
         <div>
-          <span class="text-xs font-semibold text-amber-300 tracking-wider">DAY 2 · 12/31（四）跨年夜（休閒版）</span>
-          <h3 class="text-xl font-bold">門司港懷舊漫遊・小倉逛街・跨年和牛約會</h3>
+          <div class="font-pixel-en text-[11px] text-[#8c4319]">INVENTORY CHECKLIST</div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#3a210f] mt-1">🎒 隨身道具與行前檢查清單</h2>
         </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：福岡全日空皇冠假日酒店</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-blue-700">09:30–10:35｜博多站 → 門司港站</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭 JR 特急音速號至小倉（約 45 分），轉乘鹿兒島本線至門司港（約 15 分）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">10:35–12:00｜門司港懷舊區散步</div>
-              <p class="text-sm text-slate-600 mt-0.5">拍木造復古「門司港車站」、走過戀人聖地「藍翼橋」、登「門司港懷舊展望室」俯瞰關門海峽。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">12:00–13:15｜門司港午餐</div>
-              <p class="text-sm text-slate-600 mt-0.5">港區名物「燒咖哩（焼きカレー）」。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">13:25–15:45｜小倉市區與購物</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭 JR 回小倉站（15 分），漫步小倉城周邊，或逛 AMU PLAZA / SAINTcity 室內商場避風。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-blue-700">15:50–18:15｜返回博多・飯店休息換裝</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭特急回博多站，回飯店放戰利品並休息梳洗。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-rose-700">19:00｜跨年約會晚餐：GRANADA SUITE on A TABLE</div>
-              <p class="text-sm text-slate-600 mt-0.5">已預約（2 名）。從博多搭地鐵至中洲川端站（¥210，僅 2 站）。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（不想吹風 / 變天）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>門司港風太大或下雨</b>：放棄藍翼橋戶外散步，直接改逛室內「九州鐵道紀念館」或去門司港站 2F 星巴克喝咖啡看景。</li>
-              <li><b>不想去小倉逛商場</b>：留在門司港搭渡輪（5 分鐘，¥400）去對岸山口縣「唐戶市場」逛室內海鮮攤（週四營業至 15:00）。</li>
-              <li><b>想早點回市區</b>：放棄小倉直接回博多站，改逛博多運河城或直接進飯店休息。</li>
-            </ul>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
-            <b>🥂 飯店與跨年活動：</b> 飯店 1F 大廳 20:00 有免費「跨年蕎麥麵」（限量 250 份，隨緣）；餐後若想倒數，可散步至中洲川端「THE LIVELY FUKUOKA」參加免費跨年派對。
-          </div>
+        <div class="px-3 py-1.5 bg-[#3b2210] text-[#f5e6c8] text-xs font-bold">
+          PROGRESS: <span id="checkedCount" class="text-[#f6c453]">0</span> / <span id="totalCount">0</span>
         </div>
       </div>
-    </article>
-
-    <!-- Day 3 -->
-    <article id="day3" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-emerald-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-amber-300 tracking-wider">DAY 3 · 01/01（五）元旦</span>
-          <h3 class="text-xl font-bold">糸島包車一日遊・入住天神頂級飯店</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：福岡麗思卡爾頓酒店</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-emerald-800">08:15–09:05｜退房出發（建議 08:10 集合上車）</div>
-              <p class="text-sm text-slate-600 mt-0.5">行李隨包車移動，不用拖著行李跑景點。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">09:05–09:40｜雷山千如寺大悲王院</div>
-              <p class="text-sm text-slate-600 mt-0.5">開放時間 09:00–16:30（高中以上 ¥500）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">10:05–10:35｜白絲瀑布</div>
-              <p class="text-sm text-slate-600 mt-0.5">附設設施 12/29–1/3 公休，視天候與路況彈性略過。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">11:15–12:30｜一蘭之森 糸島店</div>
-              <p class="text-sm text-slate-600 mt-0.5">參觀＋早午餐（10:00–16:00，<b>僅收現金</b>；1/1 照常營業但製麵工廠停工）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">13:00–13:45｜龍貓之森（芥屋大門公園步道）</div>
-              <p class="text-sm text-slate-600 mt-0.5">24 小時開放，雨後步道易濕滑請留意腳步。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">14:05–14:55｜櫻井二見浦夫婦岩</div>
-              <p class="text-sm text-slate-600 mt-0.5">彈性可留至冬季日落（約 17:15）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-emerald-800">15:45 後｜包車直達入住「福岡麗思卡爾頓酒店」</div>
-              <p class="text-sm text-slate-600 mt-0.5">連住 2 晚（1/1–1/3，天神大名區）。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（若山區下雨 / 不想走步道）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>白絲瀑布路面結冰或太冷</b>：請司機跳過山區，直接去「伊都菜彩」農產市集或提早去一蘭之森。</li>
-              <li><b>龍貓之森濕滑不想爬</b>：改在海邊「棕櫚樹鞦韆」或「糸島海景咖啡廳」（如 LONDON BUS CAFE）躲風喝熱飲看海。</li>
-              <li><b>1/1 晚上天神餐飲備案</b>：元旦部分個人小店休息，建議直接預約麗思卡爾頓館內餐廳（如幻珠 by 鮨將司）或前往大型百貨美食街。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Day 4 -->
-    <article id="day4" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-red-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-amber-300 tracking-wider">DAY 4 · 01/02（六）</span>
-          <h3 class="text-xl font-bold">熊本新幹線一日遊・歷史名城與庭園漫步</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：福岡麗思卡爾頓酒店</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-red-800">08:15–09:30｜天神 → 博多站 → 熊本站</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭地鐵或計程車至博多站，轉乘九州新幹線（約 38 分直達熊本站）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-red-800">09:50–12:15｜熊本城 ＆ 櫻之馬場 城彩苑</div>
-              <p class="text-sm text-slate-600 mt-0.5">轉乘熊本市電至「熊本城・市役所前」。參觀天守閣特別通路（09:00–17:00）並逛城彩苑（09:00–18:00）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-red-800">12:30–13:45｜午餐：勝烈亭 新市街本店</div>
-              <p class="text-sm text-slate-600 mt-0.5">熊本代表性頂級炸豬排名店（建議提早抽號碼牌候位）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-red-800">14:15–15:30｜水前寺成趣園</div>
-              <p class="text-sm text-slate-600 mt-0.5">搭市電往東，欣賞經典桃山式迴遊庭園與微縮富士山造景（08:30–17:00）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-red-800">16:00–17:30｜下通商店街逛街</div>
-              <p class="text-sm text-slate-600 mt-0.5">全長 511 公尺有頂棚商店街，傍晚不怕冷且好採買藥妝伴手禮。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-red-800">18:10–18:50｜九州新幹線返回博多站</div>
-              <p class="text-sm text-slate-600 mt-0.5">轉地鐵回天神大名區飯店休息。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（不想去某景點 / 下雨）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>勝烈亭排隊太長</b>：改逛下通商店街周邊「桂花拉麵」或熊本站內「肥後よかモン市場」吃赤牛丼。</li>
-              <li><b>水前寺成趣園想跳過</b>：直接改逛「鶴屋百貨（熊本熊部長辦公室）」或「SAKURAMACHI Kumamoto」大型購物中心。</li>
-              <li><b>不想去熊本（懶得早起）</b>：直接留在福岡天神市區深度逛街（岩田屋、大丸百貨、大名潮牌街）或去大濠公園喝咖啡。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Day 5 -->
-    <article id="day5" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-amber-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-amber-200 tracking-wider">DAY 5 · 01/03（日）</span>
-          <h3 class="text-xl font-bold">特急「由布院之森」・入住星野集團界</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：星野集團界 由布院</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-amber-800">上午｜天神退房・自由活動與早午餐</div>
-              <p class="text-sm text-slate-600 mt-0.5">在麗思卡爾頓享受悠閒早餐，12:00 前退房搭車前往博多站（可先寄放行李或買列車便當上車）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-amber-800">14:38–16:50｜特急由布院之森 5 號</div>
-              <p class="text-sm text-slate-600 mt-0.5">博多站表定第 6 月台發車，車程 2 小時 12 分（全車指定席）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-amber-800">17:00 後｜入住「星野集團界 由布院」</div>
-              <p class="text-sm text-slate-600 mt-0.5">享受梯田溫泉旅館氛圍與晚餐（連住 2 晚：1/3–1/5）。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（銜接緩衝）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>早上不想逛街</b>：可在飯店退房前體驗設施，直接提早 1 小時到博多站逛「阪急百貨地下街」採買伴手禮與火車甜點。</li>
-              <li><b>若天候不佳延誤火車</b>：隨時留意 JR 九州官網公告，替代方案為從博多巴士總站搭乘高速巴士「ゆふいん號」前往由布院。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Day 6 -->
-    <article id="day6" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-teal-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-teal-200 tracking-wider">DAY 6 · 01/04（一）</span>
-          <h3 class="text-xl font-bold">由布院溫泉慢活・金鱗湖朝霧與湯之坪街道</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：星野集團界 由布院</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-teal-800">07:30–09:00｜清晨朝霧與溫泉早餐</div>
-              <p class="text-sm text-slate-600 mt-0.5">冬季由布院清晨常有夢幻梯田雲霧，享受旅館溫泉與日式早餐。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-teal-800">10:30–15:30｜金鱗湖 ＆ 湯之坪街道漫步</div>
-              <p class="text-sm text-slate-600 mt-0.5">可逛「由布院花卉村（Yufuin Floral Village）」、吃 B-speak 蛋糕捲、金賞可樂餅與 snoopy 茶屋。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-teal-800">16:00 後｜返回星野集團界 溫泉與會席料理</div>
-              <p class="text-sm text-slate-600 mt-0.5">好好放空，體驗露天溫泉與一泊二食饗宴。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（不想出門 / 天冷）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>不想去湯之坪人擠人</b>：直接留在「星野集團界」參加館內手作體驗、在棚田露台看山景放空、多泡兩次溫泉。</li>
-              <li><b>下雨備案</b>：可前往室內藝廊「COMICO ART MUSEUM YUFUIN」（須預約）或金鱗湖畔的玻璃美術館。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Day 7 -->
-    <article id="day7" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-indigo-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-indigo-200 tracking-wider">DAY 7 · 01/05（二）</span>
-          <h3 class="text-xl font-bold">返回博多市區・最後補貨之夜</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">住宿：福岡全日空皇冠假日酒店</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-indigo-800">12:01–14:19｜特急由布院之森 2 號</div>
-              <p class="text-sm text-slate-600 mt-0.5">由布院站發車，車程 2 小時 18 分（全車指定席），抵達博多站。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-indigo-800">14:45 後｜辦理入住・福岡市區自由採買</div>
-              <p class="text-sm text-slate-600 mt-0.5">入住最後一晚福岡全日空皇冠假日酒店，午後可去「博多運河城」或「天神地下街」最後補貨藥妝與電器。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（整理行李）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>不想跑遠</b>：直接留在博多站共構的「JR 博多城 / 阪急百貨 / Yodobashi 電器」一站式買齊伴手禮。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Day 8 -->
-    <article id="day8" class="day-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span class="text-xs font-semibold text-amber-300 tracking-wider">DAY 8 · 01/06（三）返程日</span>
-          <h3 class="text-xl font-bold">福岡市區悠閒收尾・滿載返台</h3>
-        </div>
-        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">返抵台灣桃園 T1</span>
-      </div>
-      <div class="p-6 grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2 space-y-4">
-          <div class="timeline-line pl-5 space-y-4">
-            <div>
-              <div class="text-sm font-bold text-slate-800">上午至 15:30｜市區自由活動（行李寄放飯店櫃台）</div>
-              <p class="text-sm text-slate-600 mt-0.5">可去博多站周邊咖啡廳、吃最後一頓拉麵或去櫛田神社與川端通商店街散步。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-slate-800">16:00–16:30｜前往福岡機場國際線航廈</div>
-              <p class="text-sm text-slate-600 mt-0.5">回飯店領取行李，建議搭計程車或巴士直達國際線航廈（車程約 15–20 分鐘）。</p>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-slate-800">19:10–20:50｜星宇航空 JX841 返台</div>
-              <p class="text-sm text-slate-600 mt-0.5">福岡國際線航廈 → 桃園機場 T1（飛行約 2 小時 40 分）。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-3">
-          <div class="badge-backup rounded-xl p-4">
-            <div class="font-bold text-sm mb-1">🔄 區域備案（若下雨 / 行李超重）</div>
-            <ul class="text-xs space-y-1.5 list-disc list-inside text-amber-900">
-              <li><b>下雨備案</b>：不去櫛田神社，改在博多站 B1「博多一番街」或「AMU PLAZA」室內吹暖氣吃飯、買伴手禮。</li>
-              <li><b>提早到機場</b>：福岡機場國際線免稅店有眾多九州限定點心（福太郎明太子仙貝、如水庵筑紫麻糬等），最後補貨也很方便。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
+      <div id="checklistGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 font-body"></div>
+    </section>
 
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-center py-8 mt-12 text-xs">
-    <p>九州跨年 8 天 7 夜（2026/12/30–2027/01/06）專屬旅遊手冊 · 所有時刻與票價僅供參考，請以當日官方公告為準。</p>
+  <footer class="forest-floor relative z-10 py-10 mt-10 text-center text-xs text-[#c7d9cf] border-t-4 border-[#2b4235]">
+    <p class="font-pixel-en text-xs text-[#f6c453] mb-2">KYUSHU QUEST 2026–2027 · COMPLETE</p>
+    <p class="font-body">九州跨年 8 天 7 夜點陣旅行手冊 (v13) · 點陣圖來源：pokemondb.net</p>
   </footer>
 
+  <script>
+    const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+    // 8 天完整資料（每一天含：主線 + 交通 + 實查營業時間標註 + 擴充四情境備案 + Google Maps 按鈕）
+    const itineraryData = [
+      {
+        id: 'day1',
+        dayLabel: 'DAY 01',
+        date: '2026 / 12 / 30（三）',
+        title: '抵達福岡・入住博多站樞紐',
+        subtitle: '12/30 平日末班，博多站共構百貨、餐廳與土產街皆為「正常營業」，不必擔心提早打烊。',
+        hotel: { name: '福岡全日空皇冠假日酒店', query: 'ANA Crowne Plaza Fukuoka', note: '連住 2 晚（12/30–01/01）' },
+        accent: 'border-slate-800',
+        timeline: [
+          {
+            type: 'spot',
+            time: '14:45–18:00',
+            hours: '國際線航廈 24H 營運',
+            title: '星宇航空 JX840 台北 T1 → 福岡機場國際線',
+            desc: '飛行約 2 小時 15 分。建議在機上先確認 Visit Japan Web QR Code，入境速度更快。',
+            links: [{ label: '福岡機場國際線航廈', query: '福岡機場國際線航廈' }]
+          },
+          {
+            type: 'transit',
+            mode: '直達巴士 / 地鐵 / 計程車',
+            route: '福岡機場國際線航廈 → 博多站',
+            duration: '約 15–20 分鐘',
+            fare: '巴士 ¥400–600 / 地鐵 ¥260 / 計程車約 ¥1,500–2,000',
+            note: '行李多建議搭國際線直達巴士；或搭免費接駁車至國內線轉地鐵機場線（班距 4–8 分，可刷 IC 卡）。'
+          },
+          {
+            type: 'spot',
+            time: '18:45–19:30',
+            hours: '24H 櫃台可辦理入住',
+            title: '辦理入住・放下行李',
+            desc: '從博多站博多口步行約 5 分鐘即達飯店，地理位置絕佳，方便明日前往北九州與 1/1 包車出發。',
+            links: [{ label: '福岡全日空皇冠假日酒店', query: 'ANA Crowne Plaza Fukuoka' }]
+          },
+          {
+            type: 'spot',
+            time: '20:00 後',
+            hours: '12/30 營業至 21:00–23:00',
+            title: '博多站周邊晚餐與宵夜採買',
+            desc: '12/30 尚未進入除夕縮短營業，牛腸鍋大山（營業至 23:00）、TANYA 烤牛舌（至 22:00）與 Ming 努努雞（至 21:00）皆正常營業。',
+            links: [
+              { label: '博多牛腸鍋 大山 KITTE 博多店', query: '博多もつ鍋 おおやま KITTE博多店' },
+              { label: 'TANYA 博多一番街', query: 'たんや HAKATA' },
+              { label: '努努雞 Ming', query: '努努鶏 マイング' }
+            ]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【12/30 正常營業至 20:00–23:00】博多站共構室內城（AMU PLAZA 10:00–20:00、くうてん餐廳 11:00–22:00、KITTE 博多 B1/9-10F 餐廳至 23:00），全程室內完全不淋雨。',
+              links: [
+                { label: 'AMU PLAZA 博多', query: 'AMU PLAZA 博多' },
+                { label: 'KITTE 博多', query: 'KITTE 博多' },
+                { label: '博多一番街', query: '博多一番街' }
+              ]
+            },
+            {
+              text: '【營業至 21:00】想順便買發熱衣、藥妝或電器，車站旁「Yodobashi 博多（09:30–22:00）」室內連通超好逛。',
+              links: [{ label: 'Yodobashi 博多', query: 'ヨドバシカメラ マルチメディア博多' }]
+            }
+          ],
+          lazy: [
+            {
+              text: '不想在機場排隊等巴士：直接從國際線出口搭計程車到飯店，兩人分攤約台幣 150 元/人，15 分鐘直達門口。',
+              links: [{ label: 'ANA Crowne Plaza Fukuoka', query: 'ANA Crowne Plaza Fukuoka' }]
+            },
+            {
+              text: '【24 小時營業】若班機延誤超過 22:00，放棄排隊名店，直接去飯店旁便利商店買關東煮、炸雞與草莓回房休息。',
+              links: [{ label: '飯店旁 Lawson', query: 'Lawson ANA Crowne Plaza Fukuoka' }]
+            }
+          ],
+          food: [
+            {
+              text: '【12/30 營業至 22:00–23:00】大山牛腸鍋排太久：改吃 B1 博多一番街「TANYA 博多」烤牛舌（至 22:00），或デイトス 2F「博多めん街道」拉麵（Shin-Shin / 一幸舍，營業至 23:00）。',
+              links: [
+                { label: 'TANYA 博多', query: 'たんや HAKATA' },
+                { label: 'Shin-Shin 博多デイトス店', query: '博多らーめん ShinShin 博多デイトス店' },
+                { label: '博多一幸舍 博多デイトス店', query: '博多一幸舎 博多デイトス店' }
+              ]
+            },
+            {
+              text: '【12/30 營業至 23:00】想吃現烤串燒或明太子料理，推薦博多站地下「駅から三百歩横丁」（11:00–23:00），氣氛熱鬧選擇多。',
+              links: [{ label: '駅から三百歩横丁', query: '駅から三百歩横丁 博多' }]
+            }
+          ],
+          area: [
+            {
+              text: '【營業至深夜 01:00】若抵達時精神超好，可搭計程車 5 分鐘至中洲「屋台橫丁」（約 18:00–翌 01:00，12/30 多數照常出攤）感受博多路邊攤夜生活。',
+              links: [{ label: '中洲屋台橫丁', query: '中洲屋台横丁' }]
+            },
+            {
+              text: '【營業至 23:00】想看運河水舞與逛街，可去「博多運河城」（12/30 商店至 21:00、餐廳至 23:00）。',
+              links: [{ label: '博多運河城', query: 'キャナルシティ博多' }]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day2',
+        dayLabel: 'DAY 02',
+        date: '2026 / 12 / 31（四）跨年夜',
+        title: '門司港大正浪漫・小倉街區・跨年和牛約會',
+        subtitle: '已避開大晦日 17:00 關門設施！門司港レトロ主要設施開至 17:00–22:00，小倉城開至 19:00。',
+        hotel: { name: '福岡全日空皇冠假日酒店', query: 'ANA Crowne Plaza Fukuoka', note: '續住第 2 晚（1F 大廳 20:00 有免費跨年蕎麥麵）' },
+        accent: 'border-amberAccent',
+        timeline: [
+          {
+            type: 'transit',
+            mode: 'JR 特急音速號 → 鹿兒島本線',
+            route: '博多站 → 小倉站 → 門司港站',
+            duration: '約 60 分鐘（小倉 45 分 + 門司港 15 分）',
+            fare: '博多-小倉：自由席 ¥2,110 / 指定席 ¥2,640；小倉-門司港：¥280',
+            note: '於小倉站同站轉乘普通或快速列車即可直達門司港；建議用 IC 卡進出站（僅限普通/自由席）。'
+          },
+          {
+            type: 'spot',
+            time: '10:35–12:00',
+            hours: '12/31 展望室開至 22:00・三井俱樂部至 17:00',
+            title: '門司港懷舊區・藍翼橋・展望室漫步',
+            desc: '門司港レトロ主要場館（舊門司三井俱樂部、舊門司稅關、海峽廣場）12/31 皆營業至 17:00；門司港懷舊展望室開至 22:00（註：舊大阪商船 15:00 閉館、松永文庫公休）。',
+            links: [
+              { label: '門司港車站', query: '門司港車站' },
+              { label: '門司港懷舊區', query: 'Mojiko Retro' },
+              { label: '藍翼橋', query: '藍翼橋 門司港' },
+              { label: '門司港懷舊展望室', query: '門司港懷舊展望室' }
+            ]
+          },
+          {
+            type: 'spot',
+            time: '12:00–13:15',
+            hours: '12/31 午間時段 11:00–15:00 照常營業',
+            title: '門司港午餐：當地招牌燒咖哩',
+            desc: '海峽廣場與港邊燒咖哩名店（如 Bear Fruits、伽哩本舖）12/31 午餐時段皆有營業，傍晚才會提早收攤。',
+            links: [
+              { label: 'Bear Fruits 門司港本店', query: 'Bear Fruits 門司港本店' },
+              { label: '伽哩本舖 門司港レトロ店', query: '伽哩本舗 門司港レトロ店' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: 'JR 鹿兒島本線（普通/快速）',
+            route: '門司港站 → 小倉站',
+            duration: '約 15 分鐘',
+            fare: '¥280（可刷 IC 卡）',
+            note: '班次非常密集，無需事先畫位。'
+          },
+          {
+            type: 'spot',
+            time: '13:45–15:45',
+            hours: '12/31 小倉城天守閣開至 19:00・AMU 至 18:00',
+            title: '小倉城天守閣・AMU PLAZA 小倉 / 魚町銀天街',
+            desc: '小倉城天守閣 12/31 全年無休照常開放至 19:00（註：旁邊的「小倉城庭園」12/29–31 休館，請直接進天守閣）；AMU PLAZA 小倉 12/31 營業至 18:00。',
+            links: [
+              { label: '小倉城天守閣', query: '小倉城' },
+              { label: 'AMU PLAZA 小倉', query: 'AMU PLAZA 小倉' },
+              { label: '魚町銀天街', query: '魚町銀天街' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: 'JR 特急音速號 (Sonic)',
+            route: '小倉站 → 博多站',
+            duration: '約 45 分鐘',
+            fare: '自由席 ¥2,110 / 指定席 ¥2,640',
+            note: '16:35 前回到博多，留給自己充裕時間回飯店放戰利品與換裝。'
+          },
+          {
+            type: 'transit',
+            mode: '福岡地鐵機場線',
+            route: '博多站 → 中洲川端站',
+            duration: '約 3 分鐘（2 站）',
+            fare: '¥210（可刷 IC 卡，除夕延長營運至深夜）',
+            note: '建議 18:20 從飯店出發，出站步行即可抵達餐廳。'
+          },
+          {
+            type: 'spot',
+            time: '19:00',
+            hours: '已確認預約',
+            title: '跨年約會晚餐：GRANADA SUITE on A TABLE',
+            desc: '已確認預約｜人數：2 名。挑高氣派的炭烤牛排約會餐廳。',
+            links: [
+              { label: 'GRANADA SUITE on A TABLE', query: 'On A Table 中洲川端' },
+              { label: '中洲川端站', query: '中洲川端駅' }
+            ],
+            highlight: true
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【12/31 年末年始無休 09:00–17:00】門司港風大或下雨：放棄戶外藍翼橋，改逛室內「九州鐵道紀念館」（門票 ¥300，年末年始無休）或「關門海峽博物館」（12/31 開至 17:00）。',
+              links: [
+                { label: '九州鐵道紀念館', query: '九州鉄道記念館' },
+                { label: '關門海峽博物館', query: '関門海峡ミュージアム' }
+              ]
+            },
+            {
+              text: '【12/31 營業至 18:00】回到小倉後直接待在車站直結的 AMU PLAZA 小倉室內逛街（1–5F 營業至 18:00、餐廳至 21:00），完全不用淋雨。',
+              links: [{ label: 'AMU PLAZA 小倉', query: 'AMU PLAZA 小倉' }]
+            }
+          ],
+          lazy: [
+            {
+              text: '早上想睡更晚：延後至 10:30 出發，略過展望室與小倉城，只在門司港拍車站、吃燒咖哩就回博多休息換裝。',
+              links: [{ label: '門司港車站', query: '門司港車站' }]
+            }
+          ],
+          food: [
+            {
+              text: '【12/31 避坑提醒】唐戶市場 12/31「無」週末屋台壽司バトル，且多數2F食堂休市（僅「まぐろとかめ」08:00–12:00 營業）；建議留在門司港「海峽廣場」吃燒咖哩或河豚料理最穩妥！',
+              links: [
+                { label: '海峽廣場 門司港', query: '海峡プラザ 門司港' },
+                { label: '門司港 燒咖哩搜尋', query: '門司港 焼きカレー' }
+              ]
+            },
+            {
+              text: '【12/31 20:00 限量 250 份】晚餐後回「福岡全日空皇冠假日酒店」1F 大廳可碰運氣領取免費跨年蕎麥麵。',
+              links: [{ label: 'ANA Crowne Plaza Fukuoka', query: 'ANA Crowne Plaza Fukuoka' }]
+            }
+          ],
+          area: [
+            {
+              text: '【12/31 營業至 19:00/21:00】不想去小倉：下午提前回博多改逛「博多運河城」（12/31 商店至 19:00、餐廳至 21:00，B1 日本そば澄十朗開至 23:00）。',
+              links: [{ label: '博多運河城', query: 'キャナルシティ博多' }]
+            },
+            {
+              text: '【12/31 跨年倒數派對】餐後想找倒數氛圍：步行至「THE LIVELY FUKUOKA HAKATA」或「ONE FUKUOKA HOTEL 1F THE CAFE（20:00–翌 01:00）」參加跨年派對；或 23:30 後至「櫛田神社」參加除夜祭敲鐘。',
+              links: [
+                { label: 'THE LIVELY FUKUOKA HAKATA', query: 'THE LIVELY FUKUOKA HAKATA' },
+                { label: '櫛田神社', query: '櫛田神社 福岡' }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day3',
+        dayLabel: 'DAY 03',
+        date: '2027 / 01 / 01（五）元旦',
+        title: '糸島包車一日遊・入住麗思卡爾頓',
+        subtitle: '已排除 1/1 公休的「伊都菜彩」與「又一鹽工房」，全部替換為元旦照常開放的景點與市區設施！',
+        hotel: { name: '福岡麗思卡爾頓酒店', query: 'The Ritz-Carlton Fukuoka', note: '連住 2 晚（01/01–01/03，天神大名區）' },
+        accent: 'border-emerald-700',
+        timeline: [
+          {
+            type: 'transit',
+            mode: '專屬包車接送',
+            route: '福岡全日空皇冠假日酒店 → 糸島各景點 → 福岡麗思卡爾頓酒店',
+            duration: '全日包車（建議 08:10 集合，08:15 準時出發）',
+            fare: '已含於包車費用（元旦交通順暢）',
+            note: '行李全程放置車上，省去退房寄放與換飯店搬運行李的麻煩。'
+          },
+          {
+            type: 'spot',
+            time: '09:05–09:40',
+            hours: '01/01 祈願參拜 09:00–17:00（門票 ¥500）',
+            title: '雷山千如寺大悲王院',
+            desc: '元旦早晨 06:00 即開山門，觀音堂參拜 09:00 開始，感受日本正月莊嚴清幽的初詣氛圍。',
+            links: [{ label: '雷山千如寺大悲王院', query: '雷山千如寺大悲王院' }]
+          },
+          {
+            type: 'spot',
+            time: '10:05–10:35',
+            hours: '瀑布戶外自然景觀 24H 開放（賣店 12/29–1/3 休）',
+            title: '白絲瀑布（白糸の滝）',
+            desc: '瀑布本身可自由觀賞，但附設釣魚與休憩設施 12/29–1/3 公休，山區氣溫低，視天候彈性停留拍照。',
+            links: [{ label: '白絲瀑布', query: '白糸の滝 糸島' }]
+          },
+          {
+            type: 'spot',
+            time: '11:15–12:30',
+            hours: '01/01 10:00–16:00 照常營業（僅收現金）',
+            title: '一蘭之森 糸島店（早午餐）',
+            desc: '1/1 照常營業（製麵工廠停工但拉麵店鋪與博物館開放），請務必備妥日圓現金！',
+            links: [{ label: '一蘭之森 糸島店', query: '一蘭の森 糸島' }]
+          },
+          {
+            type: 'spot',
+            time: '13:00–13:45',
+            hours: '自然公園步道 24H 開放',
+            title: '龍貓之森（芥屋大門公園步道）',
+            desc: '樹林隧道宛如吉卜力動畫場景，登頂展望台可俯瞰玄界灘；雨後步道易濕滑請小心行走。',
+            links: [{ label: '龍貓之森 芥屋大門公園', query: '芥屋大門公園 トトロの森' }]
+          },
+          {
+            type: 'spot',
+            time: '14:05–14:55',
+            hours: '海岸鳥居 24H 開放（旁側 Palm Beach 設施多數休元旦）',
+            title: '櫻井二見浦 夫婦岩',
+            desc: '糸島最經典海上白色鳥居與夫婦岩，元旦有許多日本人前來參拜海邊鳥居（冬季日落約 17:15）。',
+            links: [{ label: '櫻井二見浦 夫婦岩', query: '桜井二見ヶ浦 夫婦岩' }]
+          },
+          {
+            type: 'spot',
+            time: '15:45 後',
+            hours: '飯店全年無休 24H 服務',
+            title: '入住福岡麗思卡爾頓酒店（天神大名區）',
+            desc: '包車直達新飯店門口，享受高空景觀與頂級服務。',
+            links: [{ label: '福岡麗思卡爾頓酒店', query: 'The Ritz-Carlton Fukuoka' }]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/01 避坑替換】原本備案的「伊都菜彩」1/1–1/3 公休！若糸島下雨想轉室內，請包車司機直接提前送回市區「BOSS E・ZO FUKUOKA（5F teamLab Forest 1/1 開至 18:00）」或「LaLaport 福岡（1/1 10:00–20:00 正常營業）」看實體鋼彈！',
+              links: [
+                { label: 'teamLab Forest 福岡', query: 'BOSS E ZO FUKUOKA' },
+                { label: 'LaLaport 福岡（實物大鋼彈）', query: 'ららぽーと福岡' }
+              ]
+            },
+            {
+              text: '【01/01 24H 開放】雨天想改走文化參拜：改去「櫻井神社」（夫婦岩的本宮，開車 5 分鐘，元旦初詣人潮熱鬧有屋台攤販）參拜祈福。',
+              links: [{ label: '櫻井神社 糸島', query: '櫻井神社 糸島' }]
+            }
+          ],
+          lazy: [
+            {
+              text: '想縮短步行：雷山千如寺只在大殿前參拜，夫婦岩停留在白色鳥居旁拍完合照就上車吹暖氣，提早回麗思卡爾頓飯店享受泳池與高空大廳酒吧（Bay / Diva 1/1 正常營業）。',
+              links: [{ label: '福岡麗思卡爾頓酒店', query: 'The Ritz-Carlton Fukuoka' }]
+            }
+          ],
+          food: [
+            {
+              text: '【01/01 營業確認】一蘭之森若忘了帶夠現金：可請司機送往「博多運河城（1/1 餐廳 11:00–23:00 正常營業，如一慶牛腸鍋、拉麵競技場）」或「博多デイトス（みやげもん市場 9:00–18:00、めん街道 11:00–18:00）」。',
+              links: [
+                { label: '博多運河城', query: 'キャナルシティ博多' },
+                { label: '博多デイトス', query: '博多デイトス' }
+              ]
+            },
+            {
+              text: '【01/01 避坑提醒】元旦天神百貨（岩田屋、三越、大丸、天神地下街、PARCO、ONE FUKUOKA）全部「全館公休」！晚上請務必預約麗思卡爾頓館內餐廳（Viridis / 幻珠），或搭計程車 8 分鐘到「博多運河城」用餐。',
+              links: [
+                { label: '福岡麗思卡爾頓酒店', query: 'The Ritz-Carlton Fukuoka' },
+                { label: '博多運河城 KUOHKA 美食街', query: 'キャナルシティ博多' }
+              ]
+            }
+          ],
+          area: [
+            {
+              text: '【01/01 避坑替換】「又一鹽（工房とったん）」年末年始公休！若海風太強提早回市區，推薦改去「大濠公園」散步，晚上 18:30–22:00 順遊「福岡城 teamLab 光之祭（1/1 照常開放）」！',
+              links: [
+                { label: '大濠公園', query: '大濠公園' },
+                { label: '福岡城跡（teamLab 光之祭）', query: '福岡城跡' }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day4',
+        dayLabel: 'DAY 04',
+        date: '2027 / 01 / 02（六）',
+        title: '熊本新幹線一日遊・歷史名城與庭園',
+        subtitle: '已逐一核對 1/2 營業狀態！避開 1/2 店休的勝烈亭與大丸百貨，確保行程與替代店全數有開。',
+        hotel: { name: '福岡麗思卡爾頓酒店', query: 'The Ritz-Carlton Fukuoka', note: '續住第 2 晚（天神大名區）' },
+        accent: 'border-red-800',
+        timeline: [
+          {
+            type: 'transit',
+            mode: '地鐵機場線 → 九州新幹線',
+            route: '天神站 → 博多站 → 熊本站',
+            duration: '地鐵 5 分 + 新幹線 32–40 分',
+            fare: '地鐵 ¥210 + 新幹線自由席約 ¥4,700 / 指定席約 ¥5,230',
+            note: '建議 08:15 從飯店出發，搭乘 08:50 左右新幹線，直達熊本站最快最省力。'
+          },
+          {
+            type: 'transit',
+            mode: '熊本市電（路面電車）',
+            route: '熊本站 → 熊本城・市役所前',
+            duration: '約 17 分鐘',
+            fare: '¥180 均一價（可刷 IC 卡，後門上前門下）',
+            note: '熊本市區移動主要靠路面電車，班次密集。'
+          },
+          {
+            type: 'spot',
+            time: '09:50–12:15',
+            hours: '01/02 熊本城 09:00–17:00・城彩苑 10:00–18:00',
+            title: '熊本城 ＆ 櫻之馬場 城彩苑',
+            desc: '熊本城與城彩苑（お土産処 10:00–18:00、お食事処 11:00–18:00）1/2 年末年始無休照常開放！',
+            links: [
+              { label: '熊本站', query: '熊本駅' },
+              { label: '熊本城', query: '熊本城' },
+              { label: '櫻之馬場 城彩苑', query: '桜の馬場 城彩苑' }
+            ]
+          },
+          {
+            type: 'spot',
+            time: '12:30–13:45',
+            hours: '⚠️ 重要提醒：勝烈亭 12/31–1/2 公休！已備妥 1/2 營業名店',
+            title: '午餐：熊本招牌美食（1/2 營業店）',
+            desc: '注意：炸豬排「勝烈亭」例年 12/31–1/2 公休（1/3 才開）！1/2 強烈推薦改吃有開的「紅蘭亭 下通本店（1/2 11:00 起營業）」太平燕，或「黑亭 下通店（1/2 10:30–23:30 營業）」焦蒜豚骨拉麵！',
+            links: [
+              { label: '紅蘭亭 下通本店（1/2 營業）', query: '紅蘭亭 下通本店' },
+              { label: '黑亭 下通店（1/2 營業）', query: '熊本ラーメン 黒亭 下通店' }
+            ]
+          },
+          {
+            type: 'spot',
+            time: '14:15–15:30',
+            hours: '01/02 年中無休 08:30–17:00（最終入園 16:30）',
+            title: '水前寺成趣園',
+            desc: '年中無休，1/2 出水神社新年參拜氣氛濃厚，桃山式迴遊庭園微縮富士山造景極美。',
+            links: [{ label: '水前寺成趣園', query: '水前寺成趣園' }]
+          },
+          {
+            type: 'spot',
+            time: '16:00–17:30',
+            hours: '01/02 鶴屋百貨初売り 10:00–19:00',
+            title: '下通商店街 ＆ 鶴屋百貨初賣逛街',
+            desc: '全長 511 公尺有頂棚商店街，1/2 正值日本新年「初賣（福袋與折扣季）」，鶴屋百貨 1/2 10:00–19:00 盛大開賣！',
+            links: [
+              { label: '下通商店街', query: '下通商店街 熊本' },
+              { label: '鶴屋百貨店', query: '鶴屋百貨店 熊本' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: '熊本市電 → 九州新幹線 → 地鐵',
+            route: '下通 → 熊本站 → 博多站 → 天神站',
+            duration: '約 60 分鐘',
+            fare: '市電 ¥180 + 新幹線約 ¥4,700–5,230 + 地鐵 ¥210',
+            note: '建議搭乘 18:10 左右新幹線返回博多，18:50 即可回到福岡市區。'
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/02 10:00–19:00 初賣營業】下雨不想走露天熊本城或水前寺：改逛「鶴屋百貨（東館 1F 熊本熊廣場 Kumamon Square 1/2 開放）」或大型室內商場「SAKURAMACHI Kumamoto（1/2 10:00–20:00）」以及有頂棚的下通商店街。',
+              links: [
+                { label: '熊本熊廣場（鶴屋百貨）', query: 'くまモンスクエア 鶴屋百貨店' },
+                { label: 'SAKURAMACHI Kumamoto', query: 'SAKURAMACHI Kumamoto' },
+                { label: '下通商店街', query: '下通商店街 熊本' }
+              ]
+            }
+          ],
+          lazy: [
+            {
+              text: '不想去水前寺成趣園：午餐吃完紅蘭亭或黑亭後，直接在下通商店街找間咖啡廳休息，早一點搭新幹線回福岡逛 1/2 初賣！',
+              links: [{ label: '下通商店街', query: '下通商店街 熊本' }]
+            }
+          ],
+          food: [
+            {
+              text: '【01/02 營業確認】熊本站內共構商場「肥後よかモン市場」（09:00–21:00）1/2 照常營業，內有「天外天拉麵」、「燒肉/赤牛丼」與各式熊本熊伴手禮，搭新幹線前一站吃齊。',
+              links: [{ label: '肥後よかモン市場（熊本站）', query: '肥後よかモン市場 熊本駅' }]
+            },
+            {
+              text: '【01/02 11:00–21:00】若在 SAKURAMACHI 逛街，B1/3F 美食街也有「黑亭 櫻町熊本城前店」與多家和洋餐廳照常營業。',
+              links: [{ label: '黑亭 櫻町熊本城前店', query: '黒亭 桜町熊本城前店' }]
+            }
+          ],
+          area: [
+            {
+              text: '【01/02 避坑提醒】若懶得搭新幹線去熊本，改留福岡天神逛 1/2 初賣：請去「岩田屋本店（10:00–18:00）」、「福岡三越（10:00–18:00）」、「天神地下街（10:00–20:00）」或「福岡 PARCO（10:00–20:00）」（⚠️ 注意：大丸福岡天神店 1/2 仍休館，1/3 才開門！）。',
+              links: [
+                { label: '岩田屋本店（1/2 初賣）', query: '岩田屋本店 福岡' },
+                { label: '福岡三越（1/2 初賣）', query: '福岡三越' },
+                { label: '天神地下街（1/2 初賣）', query: '天神地下街' },
+                { label: '大濠公園（全年開放）', query: '大濠公園' }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day5',
+        dayLabel: 'DAY 05',
+        date: '2027 / 01 / 03（日）',
+        title: '特急由布院之森・入住星野集團界',
+        subtitle: '1/3 起大丸百貨、博多阪急與 JR 博多城全線正常營業，搭車前採買列車便當最豐富！',
+        hotel: { name: '星野集團界 由布院', query: '界 由布院', note: '連住 2 晚（01/03–01/05，梯田溫泉旅館）' },
+        accent: 'border-amber-800',
+        timeline: [
+          {
+            type: 'spot',
+            time: '上午–13:30',
+            hours: '01/03 博多阪急 10:00–20:00・大丸 09:00–20:00',
+            title: '麗思卡爾頓悠閒退房・博多站採買列車點心',
+            desc: '1/3 全市百貨皆已恢復正常營業！建議提早至博多站 B1「博多阪急 うまちか」或「いっぴん通り」購買精美火車便當與甜點帶上車。',
+            links: [
+              { label: '博多阪急', query: '博多阪急' },
+              { label: '博多站', query: '博多駅' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: '地鐵機場線',
+            route: '天神站 → 博多站',
+            duration: '約 5 分鐘',
+            fare: '¥210（可刷 IC 卡）',
+            note: '建議最晚 13:45 前抵達博多站，留足時間前往月台拍照。'
+          },
+          {
+            type: 'transit',
+            mode: 'JR 特急「由布院之森 5 號」',
+            route: '博多站（表定第 6 月台） → 由布院站',
+            duration: '2 小時 12 分（14:38–16:50）',
+            fare: '已預訂全車指定席',
+            note: '記得先至餐車櫃台逛限定周邊與買布丁；抵達由布院站後可搭計程車約 10 分鐘前往旅館。'
+          },
+          {
+            type: 'spot',
+            time: '17:00 後',
+            hours: '旅館全年無休（一泊二食）',
+            title: '入住「星野集團界 由布院」',
+            desc: '在充滿木質香氣與梯田景觀的溫泉旅館辦理入住，晚間享用精緻會席料理與露天溫泉。',
+            links: [{ label: '星野集團界 由布院', query: '界 由布院' }]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/03 10:00–20:00 正常營業】上午退房後若下雨，直接待在博多站共構的「AMU PLAZA 博多（10:00–20:00）」與「KITTE 博多（10:00–21:00）」室內吃早午餐與採買，完全不淋雨。',
+              links: [
+                { label: 'AMU PLAZA 博多', query: 'AMU PLAZA 博多' },
+                { label: 'KITTE 博多', query: 'KITTE 博多' }
+              ]
+            }
+          ],
+          lazy: [
+            {
+              text: '【01/03 09:00 開門初賣】退房前想順便逛就在麗思卡爾頓正對面的「大丸福岡天神店」，1/3 正好是初賣首日（09:00 開門），走過馬路就能逛！',
+              links: [{ label: '大丸福岡天神店', query: '大丸福岡天神店' }]
+            }
+          ],
+          food: [
+            {
+              text: '【01/03 08:00–21:00 營業】由布院之森車上便當很容易完售，建議在博多站構內「いっぴん通り」或「博多阪急 B1 食品街（10:00–20:00）」提前買好和牛便當與草莓上車。',
+              links: [{ label: '博多阪急 B1 食品街', query: '博多阪急 地下食品' }]
+            }
+          ],
+          area: [
+            {
+              text: '【全年無休營運】若因天候因素導致 JR 九州列車延誤或停駛，立即備案：前往博多站旁「博多巴士總站（3F）」改搭高速巴士「ゆふいん號」（車程約 2 小時 15 分，單程約 ¥3,250）直達由布院站前。',
+              links: [{ label: '博多巴士總站', query: '博多バスターミナル' }]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day6',
+        dayLabel: 'DAY 06',
+        date: '2027 / 01 / 04（一）',
+        title: '由布院溫泉慢活・金鱗湖與湯之坪',
+        subtitle: '1/4 起由布院觀光案內所、COMICO 美術館（隔週三休，1/4 週一開館）與各名店皆恢復平日正常營業！',
+        hotel: { name: '星野集團界 由布院', query: '界 由布院', note: '續住第 2 晚（一泊二食體驗）' },
+        accent: 'border-teal-800',
+        timeline: [
+          {
+            type: 'spot',
+            time: '07:30–09:00',
+            hours: '旅館清晨露台與早餐時段',
+            title: '清晨朝霧與溫泉早餐',
+            desc: '冬季由布院清晨經常出現夢幻雲霧，早起在梯田露台呼吸冷空氣，隨後享用暖心早餐。',
+            links: [{ label: '星野集團界 由布院', query: '界 由布院' }]
+          },
+          {
+            type: 'spot',
+            time: '10:30–15:30',
+            hours: '01/04 湯之坪店鋪 09:30–17:30 全面正常營業',
+            title: '金鱗湖・湯之坪街道・由布院花卉村',
+            desc: '1/4 起三正月人潮略減且所有名店（B-speak 10:00–17:00、Snoopy 茶屋 09:30–17:30、花卉村 09:30–17:30）全數正常營業，逛起來最舒服！',
+            links: [
+              { label: '金鱗湖', query: '金鱗湖 由布院' },
+              { label: '湯之坪街道', query: '湯の坪街道' },
+              { label: '由布院花卉村', query: '由布院フローラルヴィレッジ' },
+              { label: 'SNOOPY 茶屋 由布院', query: 'SNOOPY茶屋 由布院' }
+            ]
+          },
+          {
+            type: 'spot',
+            time: '16:00 後',
+            hours: '旅館露天溫泉與晚餐會席',
+            title: '返回旅館・溫泉與會席料理饗宴',
+            desc: '趁日落降溫前返回「星野集團界 由布院」，泡湯舒緩身心並享用第二晚的季節會席料理。',
+            links: [{ label: '星野集團界 由布院', query: '界 由布院' }]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/04 週一開館 09:30–17:00】由布院若下雨：前往隈研吾設計的室內美術館「COMICO ART MUSEUM YUFUIN」（僅隔週三休館，1/4 週一正常開放，建議線上預約）或金鱗湖畔「由布院玻璃美術館（09:00–17:00）」。',
+              links: [
+                { label: 'COMICO ART MUSEUM YUFUIN', query: 'COMICO ART MUSEUM YUFUIN' },
+                { label: '由布院玻璃美術館', query: '由布院ステンドグラス美術館' }
+              ]
+            },
+            {
+              text: '【10:00–17:00 營業】也可躲進由布院站附近超美的「Nicolai Bergmann NOMU yufuin」花卉咖啡廳喝熱茶吃蛋糕。',
+              links: [{ label: 'Nicolai Bergmann 由布院', query: 'Nicolai Bergmann 由布院' }]
+            }
+          ],
+          lazy: [
+            {
+              text: '完全不想去湯之坪走路：直接留在「星野集團界」館內一整天！參加館內稻草編織手作體驗、在棚田露台放空看由布岳、多泡兩次露天溫泉。',
+              links: [{ label: '星野集團界 由布院', query: '界 由布院' }]
+            }
+          ],
+          food: [
+            {
+              text: '【01/04 10:30–17:30 恢復正常】B-speak 蛋糕捲若賣完，推薦去「Milch 本店（1/4 起恢復 10:30–17:30）」吃熱呼呼半熟起司蛋糕，或吃名店「由布まぶし 心 金鱗湖本店（10:30–18:30）」豐後牛釜飯！',
+              links: [
+                { label: 'Milch 湯布院本店', query: '由布院ミルヒ 本店' },
+                { label: '由布まぶし 心 金鱗湖本店', query: '由布まぶし 心 金鱗湖本店' }
+              ]
+            },
+            {
+              text: '【11:00–15:00 營業】喜歡蕎麥麵的話，無量塔旗下的「不生庵」（11:00–15:00）與「B-speak cafe / アルテジオダイニング」1/4 皆有營業。',
+              links: [{ label: '不生庵 湯布院', query: '不生庵 湯布院' }]
+            }
+          ],
+          area: [
+            {
+              text: '【24H 開放田園步道】若喜歡安靜散步，可沿著大分川畔「由布見通」與金鱗湖後方小溪步道散步，避開主街觀光客，遠眺由布岳雪景。',
+              links: [{ label: '大分川畔步道 由布院', query: '由布院 大分川' }]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day7',
+        dayLabel: 'DAY 07',
+        date: '2027 / 01 / 05（二）',
+        title: '返回博多市區・最後補貨之夜',
+        subtitle: '1/5 平日全福岡商店、藥妝、百貨與餐廳 100% 正常營業，無任何公休限制！',
+        hotel: { name: '福岡全日空皇冠假日酒店', query: 'ANA Crowne Plaza Fukuoka', note: '住宿 1 晚（01/05–01/06，方便末日去機場）' },
+        accent: 'border-indigo-800',
+        timeline: [
+          {
+            type: 'transit',
+            mode: 'JR 特急「由布院之森 2 號」',
+            route: '由布院站 → 博多站',
+            duration: '2 小時 18 分（12:01–14:19）',
+            fare: '已預訂全車指定席',
+            note: '建議提前 20 分鐘抵達由布院站，退房後可先寄放或直接搭計程車前往車站。'
+          },
+          {
+            type: 'spot',
+            time: '14:45 後',
+            hours: '01/05 運河城 10:00–21:00・天神地下街 10:00–20:00',
+            title: '入住福岡全日空皇冠假日酒店・市區自由補貨',
+            desc: '1/5 平日所有百貨、電器與藥妝店全面恢復平日營業時間，放好行李即可盡情採買。',
+            links: [
+              { label: '福岡全日空皇冠假日酒店', query: 'ANA Crowne Plaza Fukuoka' },
+              { label: '博多運河城', query: 'キャナルシティ博多' },
+              { label: '天神地下街', query: '天神地下街' }
+            ]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/05 10:00–22:00 正常營業】天候不佳就全程待在博多站共構的「JR 博多城 / 阪急百貨（10:00–20:00）/ Yodobashi 博多（09:30–22:00）」一站式買齊所有伴手禮、藥妝與家電。',
+              links: [
+                { label: 'JR 博多城', query: 'JR博多シティ' },
+                { label: 'Yodobashi 博多', query: 'ヨドバシカメラ マルチメディア博多' }
+              ]
+            }
+          ],
+          lazy: [
+            {
+              text: '若已經買夠不想跑遠，下午回飯店整理戰利品與行李秤重，傍晚散步 5 分鐘到「KITTE 博多」或「JRJP 博多ビル」吃晚餐。',
+              links: [{ label: 'KITTE 博多', query: 'KITTE 博多' }]
+            }
+          ],
+          food: [
+            {
+              text: '【01/05 17:00–23:00 正常營業且無 10% 年末加成】最後一晚吃經典福岡水炊鍋！「博多華味鳥 博多站前本店」（1/4 起恢復正常營業且免收年末年始 10% 服務費），或去「博多もつ鍋 おおやま」再吃一次牛腸鍋！',
+              links: [
+                { label: '博多華味鳥 博多站前本店', query: '博多華味鳥 博多駅前本店' },
+                { label: '博多牛腸鍋 大山 KITTE 博多店', query: '博多もつ鍋 おおやま KITTE博多店' }
+              ]
+            },
+            {
+              text: '【18:00–翌 01:00 營業】想體驗在地屋台文化，可去「中洲屋台橫丁」或「天神屋台（渡邊通沿線）」吃關東煮與烤雞肉串。',
+              links: [{ label: '中洲屋台橫丁', query: '中洲屋台横丁' }]
+            }
+          ],
+          area: [
+            {
+              text: '【11:00–20:00 營業】想順便逛質感雜貨、獨立選品與精品咖啡，推薦去「藥院・警固」街區或「大濠公園（&LOCALS 09:00–18:30）」慢活散步。',
+              links: [
+                { label: '大濠公園 &LOCALS', query: '大濠公園 &LOCALS' },
+                { label: '藥院咖啡與雜貨街區', query: '薬院 カフェ 雑貨' }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 'day8',
+        dayLabel: 'DAY 08',
+        date: '2027 / 01 / 06（三）返程日',
+        title: '福岡市區悠閒收尾・滿載返台',
+        subtitle: '1/6 週三平日，櫛田神社、川端通商店街與博多站所有名店皆正常營業。',
+        hotel: { name: '返抵台灣桃園國際機場 T1', query: '桃園國際機場第一航廈', note: '星宇航空 JX841 19:10 → 20:50' },
+        accent: 'border-ink',
+        timeline: [
+          {
+            type: 'spot',
+            time: '上午–15:30',
+            hours: '01/06 櫛田神社 04:00–22:00（1/1–1/7 24H 開放）',
+            title: '櫛田神社・川端通商店街悠閒收尾',
+            desc: '退房後將行李寄放於飯店櫃台，散步至博多總鎮守「櫛田神社」參拜（1/1–1/7 期間還可抽正月限定福籤），再逛川端通商店街吃碗拉麵或紅豆湯。',
+            links: [
+              { label: '櫛田神社', query: '櫛田神社 福岡' },
+              { label: '川端通商店街', query: '川端通商店街 福岡' }
+            ]
+          },
+          {
+            type: 'transit',
+            mode: '計程車 / 機場直達巴士',
+            route: '福岡全日空皇冠假日酒店 → 福岡機場國際線航廈',
+            duration: '約 15–20 分鐘',
+            fare: '計程車約 ¥1,500–2,000 / 巴士 ¥400–600',
+            note: '建議 16:00 回飯店領取行李並出發，16:30 前抵達國際線航廈辦理報到。'
+          },
+          {
+            type: 'spot',
+            time: '19:10–20:50',
+            hours: '國際線免稅店營業至末班機起飛',
+            title: '星宇航空 JX841 福岡 FUK → 台北 TPE T1',
+            desc: '飛行約 2 小時 40 分，帶著滿滿跨年回憶平安返家。',
+            links: [{ label: '福岡機場國際線航廈', query: '福岡機場國際線航廈' }]
+          }
+        ],
+        backups: {
+          rain: [
+            {
+              text: '【01/06 10:00–20:00 正常營業】最後一天下雨不想撐傘走神社：直接留在博多站 B1「博多一番街」與「AMU PLAZA / 博多阪急」吹暖氣吃飯、喝咖啡等待出發。',
+              links: [
+                { label: '博多一番街', query: '博多一番街' },
+                { label: 'AMU PLAZA 博多', query: 'AMU PLAZA 博多' }
+              ]
+            }
+          ],
+          lazy: [
+            {
+              text: '行李太重不想外出：退房後直接在「福岡全日空皇冠假日酒店」大廳茶廊或博多站內「REC COFFEE 博多マルイ店（10:00–21:00）」喝冠軍手沖咖啡休息，16:00 直接飯店門口搭計程車去機場。',
+              links: [
+                { label: 'REC COFFEE 博多マルイ店', query: 'REC COFFEE 博多マルイ店' },
+                { label: '福岡機場國際線航廈', query: '福岡機場國際線航廈' }
+              ]
+            }
+          ],
+          food: [
+            {
+              text: '【01/06 10:30–16:00 正常營業】1/4 起「大地のうどん 博多站地下店」已恢復營業！最後一餐強烈推薦去吃現炸巨大牛蒡天婦羅烏龍麵，或吃「元祖博多めんたい重（07:00–22:30）」明太子蓋飯。',
+              links: [
+                { label: '大地のうどん 博多站地下', query: '大地のうどん 博多駅ちかてん' },
+                { label: '元祖博多めんたい重', query: '元祖博多めんたい重' }
+              ]
+            }
+          ],
+          area: [
+            {
+              text: '【01/06 09:00–21:00 營業】想在市區買齊伴手禮，博多站 1F「マイング（Ming 09:00–21:00）」與「みやげもん市場（08:00–21:00）」品牌最全；過海關後「福岡機場國際線免稅店」還可最後補貨明太子仙貝、筑紫麻糬與博多通饅頭。',
+              links: [
+                { label: '博多站 Ming 伴手禮街', query: 'マイング 博多駅' },
+                { label: '福岡機場國際線免稅店', query: '福岡空港 国際線 免税店' }
+              ]
+            }
+          ]
+        }
+      }
+    ];
+
+    // 隨身檢查清單項目
+    const defaultChecklist = [
+      { id: 'c1', text: '確認 12/31 19:00「on A TABLE」訂位' },
+      { id: 'c2', text: '準備足夠日圓現金（1/1 一蘭之森「僅收現金」）' },
+      { id: 'c3', text: '護照效期確認（6 個月以上）' },
+      { id: 'c4', text: '完成 Visit Japan Web 填寫並截圖 QR Code' },
+      { id: 'c5', text: '保暖發熱衣、防風外套與圍巾（門司港海風大）' },
+      { id: 'c6', text: '行動電源、充電線與日本網卡 / eSIM' },
+      { id: 'c7', text: 'IC 卡（Suica / ICOCA / 綁定 Apple Pay）' },
+      { id: 'c8', text: '星宇航空 JX840 / JX841 與由布院之森電子票券' },
+      { id: 'c9', text: '好走的防滑鞋（應付龍貓之森與由布院步道）' }
+    ];
+
+
+    const dayEventsMap = {
+      day1: [
+        {
+          title: 'JR 博多站前「光之街・博多」冬季燈飾',
+          time: '17:00–23:00（2026/11/3–2027/1/11・免費自由參觀）',
+          desc: '約 64 萬顆燈泡打造的巨大光之塔與站前廣場燈飾，吃完晚餐散步 5 分鐘即達，跨年期間照常點燈。',
+          links: [{ label: 'JR 博多站前廣場', query: 'JR博多駅前広場' }]
+        },
+        {
+          title: '博多運河城「Canal Winter Illumination 運河冬季點燈」',
+          time: '10:00–24:00（2026/11/13–2027/2/28・免費自由參觀）',
+          desc: '運河「光の川」、「光の壁」、「光のゲート」冬季點燈持續至 2 月底（中心主燈已於 12/25 結束）。',
+          links: [{ label: '博多運河城', query: 'キャナルシティ博多' }]
+        },
+        {
+          title: '天神中央公園／貴賓館（聖誕市集已於 12/25 結束）→ 改看「中洲希望之光」',
+          time: '2026/11/4–2027/1/12 17:00–25:00（免費自由參觀）',
+          desc: '聖誕市集木屋攤位已於 12/25 結束，但緊鄰的「中洲希望之光（中洲中央通、明治通、福博相會橋）」點燈持續至 1/12。',
+          links: [
+            { label: '舊福岡縣公會堂貴賓館', query: '旧福岡県公会堂貴賓館' },
+            { label: '福博相會橋（中洲希望之光）', query: '福博であい橋' }
+          ]
+        }
+      ],
+      day2: [
+        {
+          title: '門司港懷舊區「カウントダウン＆浪漫燈飾」',
+          time: '2026/12/31 22:30–2027/1/1 00:30（入場免費）',
+          desc: '白天逛門司港即可欣賞冬季燈飾；跨年晚間則有爵士音樂與煙火／汽笛（你 19:00 已預約中洲晚餐，晚上留博多跨年）。',
+          links: [{ label: '門司港懷舊中央廣場', query: '門司港レトロ中央広場' }]
+        },
+        {
+          title: '和布刈神社「除夜祭・年越祈願」（門司港旁）',
+          time: '傍晚起至跨年深夜',
+          desc: '關門海峽旁最古老神社之一，距門司港懷舊區搭車約 5 分鐘，海邊鳥居與跨年佈置充滿秘境感。',
+          links: [{ label: '和布刈神社', query: '和布刈神社' }]
+        },
+        {
+          title: '小倉・八坂神社（小倉城旁）「除夜祭與大門松」',
+          time: '全天開放（23:00 後熱鬧）',
+          desc: '就在下午的小倉城天守閣旁，12/31 境內已換上巨大門松與祈福布條，可順路感受北九州跨年氛圍。',
+          links: [{ label: '小倉 八坂神社', query: '八坂神社 小倉' }]
+        },
+        {
+          title: '福岡全日空皇冠假日酒店「免費跨年蕎麥麵」',
+          time: '2026/12/31 20:00 起（免費・限量 250 份，送完為止）',
+          desc: '1F 飯店大廳限定。吃完 19:00 跨年晚餐回來，剛好可以碰運氣領一碗討個吉利。',
+          links: [{ label: 'ANA Crowne Plaza Fukuoka', query: 'ANA Crowne Plaza Fukuoka' }]
+        },
+        {
+          title: '博多・櫛田神社「除夜祭＆歲旦祭」',
+          time: '12/31 23:00 除夜祭・1/1 00:00 歲旦祭（免費參拜）',
+          desc: '從 on A TABLE 步行約 8 分鐘即達，福岡地下鐵除夕有深夜加班車，現場熱鬧且可體驗最道地的日式跨年參拜。',
+          links: [{ label: '櫛田神社', query: '櫛田神社 福岡' }]
+        },
+        {
+          title: '博多・東長寺／住吉神社「除夜之鐘」',
+          time: '23:30–00:30 左右',
+          desc: '不想在櫛田神社排太長隊伍，步行 10 分鐘內的住吉神社與東長寺除夕夜也有敲鐘祈福。',
+          links: [
+            { label: '住吉神社', query: '住吉神社 福岡' },
+            { label: '東長寺', query: '東長寺 福岡' }
+          ]
+        },
+        {
+          title: '福岡塔「新年特別點燈」',
+          time: '2027/1/1 00:00–00:30 ＆ 1/1–1/11 17:00–23:00',
+          desc: '戶外遠眺免費（登塔觀景需購票）。元旦凌晨 00:00 特別演出為「煙火→初日出→日本國旗」每 15 分鐘循環。',
+          links: [{ label: '福岡塔', query: '福岡タワー' }]
+        }
+      ],
+      day3: [
+        {
+          title: '糸島・櫻井神社「元旦初詣（新年首參拜）」',
+          time: '全天開放（元旦熱鬧）',
+          desc: '就在櫻井二見浦夫婦岩開車約 5 分鐘處（夫婦岩是其宇良宮），可請包車司機順路繞去參拜求御守。',
+          links: [{ label: '櫻井神社 糸島', query: '櫻井神社 糸島' }]
+        },
+        {
+          title: '福岡城跡「teamLab 福岡城 光之祭」',
+          time: '2027/1/1–1/11 18:30–22:00（最終入場 21:30）',
+          desc: '⚠️ 需購票入場！假日/跨年大人 ¥2,500（需指定日時預約，現場另加 ¥200）；平日大人 ¥2,300。緊鄰大濠公園，適合作為元旦夜散步亮點。',
+          links: [{ label: '福岡城跡（舞鶴公園）', query: '福岡城跡' }]
+        },
+        {
+          title: '太宰府天滿宮「元旦初詣」',
+          time: '全天開放（元旦人潮最多）',
+          desc: '九州最具代表性的祈福神社。若提早結束包車想體驗最盛大的屋台廟會，從天神搭西鐵電車約 30–40 分鐘可達。',
+          links: [{ label: '太宰府天滿宮', query: '太宰府天満宮' }]
+        },
+        {
+          title: '筥崎宮「元旦初詣」',
+          time: '全天開放',
+          desc: '日本三大八幡宮之一，從中洲／天神搭地鐵箱崎線約 10 分鐘，元旦參道新年屋台規模僅次於太宰府。',
+          links: [{ label: '筥崎宮', query: '筥崎宮' }]
+        },
+        {
+          title: '愛宕神社「元旦初日出＆初詣」',
+          time: '全天開放',
+          desc: '位於室見站附近小山丘（糸島回天神動線會經過），是福岡眺望市區夜景與新年參拜的隱藏名所。',
+          links: [{ label: '福岡 愛宕神社', query: '愛宕神社 福岡' }]
+        }
+      ],
+      day4: [
+        {
+          title: '熊本・出水神社（水前寺成趣園內）「正月新年參拜」',
+          time: '08:30–17:00',
+          desc: '園內的出水神社 1/2 正值新年參拜期間，祈福人潮與新年氣氛濃厚。',
+          links: [{ label: '出水神社 水前寺成趣園', query: '出水神社 熊本' }]
+        },
+        {
+          title: '加藤神社（熊本城旁）「正月新年祈福」',
+          time: '全天開放（08:00–17:00 授與所營業）',
+          desc: '就在熊本城天守閣旁，是拍攝熊本城全景最佳角度，1/2 有許多當地人祈求開運並提供新年限定御守。',
+          links: [{ label: '加藤神社', query: '加藤神社 熊本' }]
+        },
+        {
+          title: '藤崎八旛宮「初詣」',
+          time: '全天開放',
+          desc: '熊本市區規模最大的千年神社，1/2 依然非常熱鬧，參道上有不少熊本在地小吃攤販。',
+          links: [{ label: '藤崎八旛宮', query: '藤崎八旛宮' }]
+        },
+        {
+          title: '熊本「鶴屋百貨」＆ 天神「岩田屋・福岡三越・博多阪急・PARCO」「初売り」',
+          time: '2027/1/2（六）10:00 開賣（免費入館）',
+          desc: '1/1 全館休館，1/2 為初賣首日！岩田屋、福岡三越、博多阪急當日營業至 18:00；大丸福岡天神店則 1/3 才開賣。',
+          links: [
+            { label: '鶴屋百貨店', query: '鶴屋百貨店 熊本' },
+            { label: '岩田屋本店', query: '岩田屋本店 福岡' },
+            { label: '福岡三越', query: '福岡三越' }
+          ]
+        },
+        {
+          title: '熊本站前「AMU PLAZA 熊本 冬季燈飾」＆ 市中心「光之盛會」',
+          time: '2026/11/20–2027/2/14 17:00–22:00（免費參觀）',
+          desc: '站前聖誕市集已於 12/25 結束，但冬季點燈持續至 2/14；熊本市中心「光之盛會（光のページェント）」亦持續至 2/28。',
+          links: [{ label: 'AMU PLAZA 熊本', query: 'アミュプラザくまもと' }]
+        }
+      ],
+      day5: [
+        {
+          title: '大丸福岡天神店「初売り（首賣）」',
+          time: '2027/1/3（日）09:00 開門（免費入館）',
+          desc: '就在福岡麗思卡爾頓酒店正對面！1/1–1/2 連休，1/3 本館 B2–1F 與東館 B2–2F 開至 20:00，本館 2–8F 開至 19:00（8F 催場 1/3–1/4 休）。',
+          links: [{ label: '大丸福岡天神店', query: '大丸福岡天神店' }]
+        },
+        {
+          title: '筥崎宮「玉せせり（搶玉祭）」⭐ 年度稀有奇祭',
+          time: '2027/1/3（日）13:00–14:30 左右（圍觀免費）',
+          desc: '於繪馬殿前開始，數百名男子爭奪吉祥木球「陽之玉」的傳統奇祭（實際搶玉為當地男子）。因 14:38 要搭由布院之森，上午可先逛外圍屋台與前導儀式。',
+          links: [{ label: '筥崎宮', query: '筥崎宮' }]
+        },
+        {
+          title: '星野集團界 由布院館內「正月限定活動」',
+          time: '無公開 2027 時刻表（僅供當日住宿客參加）',
+          desc: '網路目前無公開 2027 專屬正月活動時刻表，館內體驗通常於入住時現場公告，建議直接洽詢櫃台或官網。',
+          links: [{ label: '星野集團界 由布院', query: '界 由布院' }]
+        }
+      ],
+      day6: [
+        {
+          title: '宇奈岐日女神社（六所宮）「新年初詣參拜」',
+          time: '全天開放',
+          desc: '位於由布院市區北側（從湯之坪步行約 15 分鐘），當地最具歷史的古老神社，境內清幽莊嚴與巨大神木相伴。',
+          links: [{ label: '宇奈岐日女神社', query: '宇奈岐日女神社' }]
+        },
+        {
+          title: '❌ 湯布院「觀光辻馬車」冬季停駛（改推租借腳踏車）',
+          time: '2027/1/1 起冬季運休（1/4 無馬車可搭）',
+          desc: '依由布院觀光協會（YUFUINFO）官方公告，觀光辻馬車自 1/1 起進入冬季停駛期；同日替代可利用年中無休的「租借腳踏車（レンタサイクル）」慢遊金鱗湖與神社。',
+          links: [{ label: '由布院站觀光案內所', query: '由布市ツーリストインフォメーションセンター' }]
+        },
+        {
+          title: '佛山寺「新年參拜與茅葺山門」',
+          time: '全天開放',
+          desc: '與宇奈岐日女神社相鄰的古剎，冬季靜謐的氛圍非常適合慢活散步。',
+          links: [{ label: '佛山寺 由布院', query: '佛山寺 由布院' }]
+        }
+      ],
+      day7: [
+        {
+          title: '「新春初賣」最後一波冬季折扣（冬物バーゲン）',
+          time: '全日（10:00–20:00/21:00）',
+          desc: '1/5 雖然已過三正月，但博多運河城、天神地下街與 AMU PLAZA 冬季出清折扣才剛開跑，最適合補貨冬衣與伴手禮。',
+          links: [
+            { label: '博多運河城', query: 'キャナルシティ博多' },
+            { label: '天神地下街', query: '天神地下街' }
+          ]
+        },
+        {
+          title: '住吉神社／十日惠比須神社「新春開運參拜」',
+          time: '全天開放',
+          desc: '十日惠比須神社 1/8–1/11 將舉辦正月大祭，1/5 參道已開始掛燈籠佈置，可提前感受祈福氣息。',
+          links: [
+            { label: '十日惠比須神社', query: '十日恵比須神社 福岡' },
+            { label: '住吉神社', query: '住吉神社 福岡' }
+          ]
+        },
+        {
+          title: '博多運河城「キャナルイルミネーション 2026＆水舞秀」',
+          time: '2026/11/13–2027/2/28 10:00–24:00（免費觀賞）',
+          desc: 'B1 運河「光の川」、「光の壁」、「光のゲート」與噴水秀連動燈光秀（Time To Say Goodbye）皆持續進行；中心主燈已於 12/25 結束。',
+          links: [{ label: '博多運河城', query: 'キャナルシティ博多' }]
+        }
+      ],
+      day8: [
+        {
+          title: '櫛田神社「正月福籤・初詣」＆「注連繩・大門松」',
+          time: '04:00–22:00（1/1–1/7 正月期間）',
+          desc: '1/6 仍處日本「松之內」正月期間，門口有巨大竹飾大門松，並開放抽正月限定福籤與選購招福緣起物。',
+          links: [{ label: '櫛田神社', query: '櫛田神社 福岡' }]
+        },
+        {
+          title: '東長寺「新春參拜」',
+          time: '09:00–17:00',
+          desc: '距櫛田神社與川端通商店街步行約 5–8 分鐘，最後一天上午可去參拜木造坐像「福岡大佛」祈求平安。',
+          links: [{ label: '東長寺', query: '東長寺 福岡' }]
+        },
+        {
+          title: '福岡機場國內線航廈「展望台＆冬季機場燈飾」',
+          time: '07:00–22:00（視當季活動）',
+          desc: '若提早結束市區行程，可搭免費接駁車去國內線航廈逛伴手禮街與展望台看飛機起降，再回國際線報到。',
+          links: [{ label: '福岡機場國內線航廈', query: '福岡空港 国内線旅客ターミナル' }]
+        }
+      ]
+    };
+
+    const BACKUP_META = [
+      { key: 'rain', label: '🌧️ 雨天 / 吹風室內備案', badgeClass: 'bg-sky-50 border-sky-200 text-sky-900' },
+      { key: 'lazy', label: '🛋️ 懶人慢活 / 少走路', badgeClass: 'bg-amber-50 border-amber-200 text-amber-900' },
+      { key: 'food', label: '🍜 餐飲備案（已核對營業）', badgeClass: 'bg-rose-50 border-rose-200 text-rose-900' },
+      { key: 'area', label: '🔄 區域替代 / 延伸玩法', badgeClass: 'bg-emerald-50 border-emerald-200 text-emerald-900' }
+    ];
+
+    
+    // 每日代表寶可夢（圖片來源：pokemondb.net 經典第五世代黑白點陣 Sprites）
+    const dayPokemonMap = {
+      day1: {
+        name: '快龍',
+        en: 'Dragonite',
+        dex: '#149',
+        reason: '飛行系旅伴，象徵搭星宇航空 JX840 平安降落福岡！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/dragonite.png',
+        typeBg: '#4c5c96',
+        typeText: '#e8ecff'
+      },
+      day2: {
+        name: '大嘴鷗',
+        en: 'Pelipper',
+        dex: '#279',
+        reason: '海港與門司港海峽的代表，陪你看海景與跨越關門海峽！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/pelipper.png',
+        typeBg: '#2e6f95',
+        typeText: '#dff4ff'
+      },
+      day3: {
+        name: '瑪力露麗',
+        en: 'Azumarill',
+        dex: '#184',
+        reason: '糸島海上白色鳥居、夫妻岩與藍天海岸的元旦守護神！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/azumarill.png',
+        typeBg: '#2b7a9e',
+        typeText: '#e3f7ff'
+      },
+      day4: {
+        name: '卡蒂狗',
+        en: 'Growlithe',
+        dex: '#058',
+        reason: '忠誠熱血的火系夥伴，呼應熊本城、火之國熊本與初賣熱潮！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/growlithe.png',
+        typeBg: '#b8422b',
+        typeText: '#ffeae6'
+      },
+      day5: {
+        name: '謝米',
+        en: 'Shaymin',
+        dex: '#492',
+        reason: '森林與梯田氣息，陪你搭「由布院之森」入住星野集團界！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/shaymin-land.png',
+        typeBg: '#3a7a42',
+        typeText: '#e6fce9'
+      },
+      day6: {
+        name: '呆呆獸',
+        en: 'Slowpoke',
+        dex: '#079',
+        reason: '溫泉慢活大師，代表金鱗湖朝霧與湯之坪的悠閒步調！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/slowpoke.png',
+        typeBg: '#b35c7c',
+        typeText: '#ffe9f1'
+      },
+      day7: {
+        name: '喵喵',
+        en: 'Meowth',
+        dex: '#052',
+        reason: '招財貓「聚寶功」，最適合回博多市區最後一波大採買！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/meowth.png',
+        typeBg: '#a67d2e',
+        typeText: '#fff5dc'
+      },
+      day8: {
+        name: '皮卡丘',
+        en: 'Pikachu',
+        dex: '#025',
+        reason: '經典人氣主角壓軸登場，帶著滿滿回憶平安返台！',
+        sprite: 'https://img.pokemondb.net/sprites/black-white/normal/pikachu.png',
+        typeBg: '#c99318',
+        typeText: '#fff8de'
+      }
+    };
+
+    
+    // 精選點綴用寶可夢（僅在剛好有梗、有代表性的景點或限定活動才放，不硬塞）
+    function getSpotPokemon(title) {
+      if (title.includes('星宇航空 JX840')) return { name: '快龍', src: 'https://img.pokemondb.net/sprites/black-white/normal/dragonite.png' };
+      if (title.includes('門司港懷舊區')) return { name: '大嘴鷗', src: 'https://img.pokemondb.net/sprites/black-white/normal/pelipper.png' };
+      if (title.includes('燒咖哩')) return { name: '卡比獸', src: 'https://img.pokemondb.net/sprites/black-white/normal/snorlax.png' };
+      if (title.includes('小倉城天守閣')) return { name: '鐵面忍者', src: 'https://img.pokemondb.net/sprites/black-white/normal/ninjask.png' };
+      if (title.includes('跨年約會晚餐')) return { name: '伊布', src: 'https://img.pokemondb.net/sprites/black-white/normal/eevee.png' };
+      if (title.includes('白絲瀑布')) return { name: '水君', src: 'https://img.pokemondb.net/sprites/black-white/normal/suicune.png' };
+      if (title.includes('龍貓之森')) return { name: '卡比獸', src: 'https://img.pokemondb.net/sprites/black-white/normal/snorlax.png' };
+      if (title.includes('櫻井二見浦 夫婦岩')) return { name: '瑪力露麗', src: 'https://img.pokemondb.net/sprites/black-white/normal/azumarill.png' };
+      if (title.includes('熊本城')) return { name: '卡蒂狗', src: 'https://img.pokemondb.net/sprites/black-white/normal/growlithe.png' };
+      if (title.includes('水前寺成趣園')) return { name: '鯉魚王', src: 'https://img.pokemondb.net/sprites/black-white/normal/magikarp.png' };
+      if (title.includes('星野集團界 由布院')) return { name: '謝米', src: 'https://img.pokemondb.net/sprites/black-white/normal/shaymin-land.png' };
+      if (title.includes('金鱗湖')) return { name: '呆呆獸', src: 'https://img.pokemondb.net/sprites/black-white/normal/slowpoke.png' };
+      if (title.includes('最後補貨')) return { name: '喵喵', src: 'https://img.pokemondb.net/sprites/black-white/normal/meowth.png' };
+      if (title.includes('櫛田神社')) return { name: '皮卡丘', src: 'https://img.pokemondb.net/sprites/black-white/normal/pikachu.png' };
+      if (title.includes('星宇航空 JX841')) return { name: '波克基斯', src: 'https://img.pokemondb.net/sprites/black-white/normal/togekiss.png' };
+      return null;
+    }
+
+    function getEventPokemon(title) {
+      if (title.includes('光之街・博多') || title.includes('冬季燈飾')) return { name: '電龍', src: 'https://img.pokemondb.net/sprites/black-white/normal/ampharos.png' };
+      if (title.includes('免費跨年蕎麥麵')) return { name: '波加曼', src: 'https://img.pokemondb.net/sprites/black-white/normal/piplup.png' };
+      if (title.includes('除夜祭') || title.includes('除夜之鐘')) return { name: '銅鏡怪', src: 'https://img.pokemondb.net/sprites/black-white/normal/bronzor.png' };
+      if (title.includes('teamLab 福岡城')) return { name: '燈籠魚', src: 'https://img.pokemondb.net/sprites/black-white/normal/chinchou.png' };
+      if (title.includes('玉せせり')) return { name: '腕力', src: 'https://img.pokemondb.net/sprites/black-white/normal/machop.png' };
+      if (title.includes('初売り')) return { name: '信使鳥', src: 'https://img.pokemondb.net/sprites/black-white/normal/delibird.png' };
+      return null;
+    }
+
+
+    function getBackupPokemon(key, text) {
+      if (text.includes('鐵道紀念館')) return { name: '齒輪兒', src: 'https://img.pokemondb.net/sprites/black-white/normal/klink.png' };
+      if (text.includes('teamLab Forest')) return { name: '螢光魚', src: 'https://img.pokemondb.net/sprites/black-white/normal/finneon.png' };
+      if (text.includes('實物大鋼彈') || text.includes('LaLaport')) return { name: '巨金怪', src: 'https://img.pokemondb.net/sprites/black-white/normal/metagross.png' };
+      if (text.includes('熊本熊廣場')) return { name: '圈圈熊', src: 'https://img.pokemondb.net/sprites/black-white/normal/ursaring.png' };
+      if (text.includes('COMICO ART')) return { name: '圖圖犬', src: 'https://img.pokemondb.net/sprites/black-white/normal/smeargle.png' };
+      if (text.includes('Nicolai Bergmann')) return { name: '羅絲雷朵', src: 'https://img.pokemondb.net/sprites/black-white/normal/roserade.png' };
+      if (text.includes('睡更晚') || text.includes('溫泉')) return { name: '卡比獸', src: 'https://img.pokemondb.net/sprites/black-white/normal/snorlax.png' };
+      if (text.includes('REC COFFEE') || text.includes('咖啡')) return { name: '泡沫栗鼠', src: 'https://img.pokemondb.net/sprites/black-white/normal/minccino.png' };
+      if (text.includes('TANYA') || text.includes('拉麵') || text.includes('牛腸鍋')) return { name: '大食花', src: 'https://img.pokemondb.net/sprites/black-white/normal/victreebel.png' };
+      if (text.includes('Milch') || text.includes('蛋糕捲')) return { name: '胖甜妮', src: 'https://img.pokemondb.net/sprites/black-white/normal/vanillite.png' };
+      if (text.includes('大地のうどん')) return { name: '拉魯拉絲', src: 'https://img.pokemondb.net/sprites/black-white/normal/ralts.png' };
+      if (text.includes('中洲屋台')) return { name: '耿鬼', src: 'https://img.pokemondb.net/sprites/black-white/normal/gengar.png' };
+      if (text.includes('大濠公園')) return { name: '可達鴨', src: 'https://img.pokemondb.net/sprites/black-white/normal/psyduck.png' };
+      if (text.includes('博多巴士總站')) return { name: '貓頭夜鷹', src: 'https://img.pokemondb.net/sprites/black-white/normal/noctowl.png' };
+      if (text.includes('福岡機場國際線免稅店')) return { name: '喵喵', src: 'https://img.pokemondb.net/sprites/black-white/normal/meowth.png' };
+      return null;
+    }
+
+    const BACKUP_META_PIXEL = [
+      { key: 'rain', label: '🌧 雨天 / 室內支線', boxStyle: 'background:#e4f1f8; border:3px solid #2d6a8e; color:#163a4f;' },
+      { key: 'lazy', label: '🛋 懶人 / 少走路支線', boxStyle: 'background:#fbf0d9; border:3px solid #a87420; color:#4f3108;' },
+      { key: 'food', label: '🍜 餐飲補給支線', boxStyle: 'background:#fbe8e6; border:3px solid #a63d38; color:#4f1613;' },
+      { key: 'area', label: '🗺 區域替代支線', boxStyle: 'background:#e4f5ea; border:3px solid #2f7a4d; color:#133d24;' }
+    ];
+
+    function renderItinerary() {
+      const container = document.getElementById('daysContainer');
+      container.innerHTML = itineraryData.map((day, idx) => {
+        const timelineHtml = day.timeline.map(item => {
+          if (item.type === 'transit') {
+            return `
+              <div class="my-3.5 pl-4 border-l-4 border-dashed border-[#4e8bb0]">
+                <div class="pixel-transit p-3 text-xs sm:text-sm font-body">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-[#154563]">🚃 ${item.mode}</span>
+                    <span class="px-2 py-0.5 bg-[#1d5f87] text-white text-[11px] font-bold">⏱ ${item.duration}</span>
+                  </div>
+                  <div class="font-bold text-[#102d40]">${item.route}</div>
+                  <div class="mt-1 text-xs opacity-90 flex flex-wrap gap-x-4 gap-y-1">
+                    <span><b>票價：</b>${item.fare}</span>
+                    <span><b>提醒：</b>${item.note}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          const linksHtml = (item.links || []).map(l => `
+            <a href="${mapUrl(l.query)}" target="_blank" rel="noopener noreferrer" class="map-btn no-print">
+              📍 ${l.label}
+            </a>
+          `).join('');
+
+          const spotPoke = getSpotPokemon(item.title);
+          return `
+            <div class="pl-4 pb-4 border-l-4 border-[#c9a87c] last:border-l-transparent relative">
+              <span class="absolute -left-[9px] top-1.5 w-3.5 h-3.5 ${item.highlight ? 'bg-[#d9463e]' : 'bg-[#6e4223]'} border-2 border-[#3b2210]"></span>
+              <div class="${item.highlight ? 'bg-[#fde9b8] border-3 border-[#b87314] p-3' : 'pixel-card p-3'} overflow-hidden" style="${item.highlight ? 'border:3px solid #c9861f; box-shadow:3px 3px 0 rgba(58,33,15,0.3);' : ''}">
+                ${spotPoke ? `<div class="poke-accent-wrap" title="${spotPoke.name}"><img src="${spotPoke.src}" alt="${spotPoke.name}" class="poke-accent" loading="lazy" /></div>` : ''}
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 bg-[#3b2210] text-[#f6c453] text-[11px] font-bold font-mono">${item.time}</span>
+                  <h4 class="font-bold text-sm sm:text-base text-[#3a210f]">${item.title}</h4>
+                  ${item.hours ? `<span class="text-[11px] px-2 py-0.5 bg-[#ddf2e4] border border-[#2f7a4d] text-[#174d2c] font-body">🕒 ${item.hours}</span>` : ''}
+                </div>
+                <p class="font-body text-xs sm:text-sm text-[#4e3119] mt-1.5 leading-relaxed">${item.desc}</p>
+                ${linksHtml ? `<div class="flex flex-wrap gap-1.5 mt-2">${linksHtml}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const dayEvents = dayEventsMap[day.id] || [];
+        const totalBackupCount = BACKUP_META_PIXEL.reduce((sum, m) => sum + ((day.backups[m.key] || []).length), 0);
+        const totalDrawerCount = dayEvents.length + totalBackupCount;
+
+        // Build tabs: 季節限定 (if any) + each backup category with items
+        const tabs = [];
+        if (dayEvents.length) {
+          tabs.push({
+            key: 'events',
+            label: `✨ 季節限定 / 活動 (${dayEvents.length})`,
+            isEvent: true,
+            panelHtml: `
+              <div class="grid ${dayEvents.length > 1 ? 'sm:grid-cols-2' : 'grid-cols-1'} gap-3">
+                ${dayEvents.map(ev => {
+                  const evPoke = getEventPokemon(ev.title);
+                  return `
+                  <div class="pixel-event p-3 flex flex-col justify-between gap-2 overflow-hidden">
+                    <div>
+                      ${evPoke ? `<div class="poke-accent-wrap" title="${evPoke.name}"><img src="${evPoke.src}" alt="${evPoke.name}" class="poke-accent poke-accent-sm" loading="lazy" /></div>` : ''}
+                      <div class="font-bold text-xs sm:text-sm text-[#351f5e]">${ev.title}</div>
+                      <div class="text-[11px] font-bold text-[#6b4e9e] mt-0.5">🕒 ${ev.time}</div>
+                      <p class="font-body text-xs text-[#3b2954] mt-1 leading-relaxed">${ev.desc}</p>
+                    </div>
+                    ${(ev.links && ev.links.length) ? `
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${ev.links.map(l => `
+                          <a href="${mapUrl(l.query)}" target="_blank" rel="noopener noreferrer" class="map-btn no-print">📍 ${l.label}</a>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            `
+          });
+        }
+
+        BACKUP_META_PIXEL.forEach(m => {
+          const items = day.backups[m.key] || [];
+          if (!items.length) return;
+          const itemsHtml = items.map(b => {
+            const bPoke = getBackupPokemon(m.key, b.text);
+            const bLinks = (b.links || []).map(l => `
+              <a href="${mapUrl(l.query)}" target="_blank" rel="noopener noreferrer" class="map-btn no-print">
+                📍 ${l.label}
+              </a>
+            `).join('');
+            return `
+              <div class="space-y-1.5 pb-2.5 border-b border-current/15 last:border-b-0 last:pb-0 overflow-hidden">
+                ${bPoke ? `<div class="poke-accent-wrap" title="${bPoke.name}"><img src="${bPoke.src}" alt="${bPoke.name}" class="poke-accent poke-accent-sm" loading="lazy" /></div>` : ''}
+                <p class="font-body text-xs sm:text-sm leading-relaxed">• ${b.text}</p>
+                ${bLinks ? `<div class="flex flex-wrap gap-1.5 pl-2">${bLinks}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+          tabs.push({
+            key: m.key,
+            label: `${m.label} (${items.length})`,
+            isEvent: false,
+            panelHtml: `
+              <div class="p-3.5 space-y-2.5" style="${m.boxStyle}">
+                ${itemsHtml}
+              </div>
+            `
+          });
+        });
+
+        const tabButtonsHtml = tabs.map((t, tIdx) => `
+          <button type="button"
+            onclick="switchSubTab('${day.id}', '${t.key}')"
+            data-tab-day="${day.id}"
+            data-tab-key="${t.key}"
+            data-is-event="${t.isEvent ? '1' : '0'}"
+            class="sub-tab-btn ${tIdx === 0 ? (t.isEvent ? 'active-event' : 'active') : ''}">
+            ${t.label}
+          </button>
+        `).join('');
+
+        const tabPanelsHtml = tabs.map((t, tIdx) => `
+          <div data-panel-day="${day.id}" data-panel-key="${t.key}" class="sub-tab-panel ${tIdx === 0 ? 'active' : ''}">
+            ${t.panelHtml}
+          </div>
+        `).join('');
+
+        return `
+          <article id="${day.id}" class="day-article pixel-parchment overflow-hidden">
+            <!-- 關卡標題木條 -->
+            <div class="bg-[#5c361b] text-[#fdf2d8] px-4 sm:px-6 py-4 border-b-4 border-[#3b2210] flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-pixel-en text-[#f6c453]">
+                  <span>STAGE 0${idx + 1}</span>
+                  <span class="font-pixel-zh text-[#e8d2a6] font-bold">${day.date}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">${day.title}</h2>
+                <p class="font-body text-xs text-[#e8d2a6] mt-0.5">${day.subtitle}</p>
+              </div>
+              <a href="${mapUrl(day.hotel.query)}" target="_blank" rel="noopener noreferrer" class="shrink-0 pixel-wood-inset px-3 py-2 text-xs hover:bg-[#3f2411] transition no-underline">
+                <div class="font-bold text-[#f6c453]">🏨 ${day.hotel.name}</div>
+                <div class="font-body text-[11px] text-[#e8d2a6] mt-0.5">${day.hotel.note}</div>
+              </a>
+            </div>
+
+            <!-- 內文時間軸 -->
+            <div class="p-4 sm:p-6">
+              ${timelineHtml}
+            </div>
+
+            <!-- 合併收折抽屜：季節限定 + 替代方案 (Tab 切換) -->
+            <details class="area-drawer border-t-4 border-[#6e4223] bg-[#ebd6b0] group">
+              <summary class="px-4 sm:px-6 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-[#e3c99a] transition select-none">
+                <span class="font-bold text-xs sm:text-sm text-[#3a210f]">
+                  🧭 季節限定活動 ＆ 隱藏支線備案（共 ${totalDrawerCount} 則・${tabs.length} 個分頁）
+                </span>
+                <span class="text-xs font-bold text-[#6e4223] flex items-center gap-1 shrink-0">
+                  <span class="group-open:hidden">開啟</span>
+                  <span class="hidden group-open:inline">收起</span>
+                  <span class="chevron-icon inline-block">▼</span>
+                </span>
+              </summary>
+              <div class="drawer-content px-4 sm:px-6 pb-5 pt-2">
+                <div class="flex flex-wrap gap-2 pb-3 mb-3 border-b-2 border-dashed border-[#c9a87c] no-print">
+                  ${tabButtonsHtml}
+                </div>
+                <div>
+                  ${tabPanelsHtml}
+                </div>
+              </div>
+            </details>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function switchSubTab(dayId, key) {
+      document.querySelectorAll(`[data-tab-day="${dayId}"]`).forEach(btn => {
+        const isActive = btn.dataset.tabKey === key;
+        const isEvent = btn.dataset.isEvent === '1';
+        btn.classList.remove('active', 'active-event');
+        if (isActive) {
+          btn.classList.add(isEvent ? 'active-event' : 'active');
+        }
+      });
+      document.querySelectorAll(`[data-panel-day="${dayId}"]`).forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panelKey === key);
+      });
+    }
+
+    function toggleAllDrawers(openState) {
+      document.querySelectorAll('details.area-drawer').forEach(d => { d.open = openState; });
+    }
+
+    function filterDay(targetId) {
+      document.querySelectorAll('.stage-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === targetId);
+      });
+      document.querySelectorAll('.day-article').forEach(article => {
+        if (targetId === 'all' || article.id === targetId) {
+          article.classList.remove('hidden');
+        } else {
+          article.classList.add('hidden');
+        }
+      });
+      window.scrollTo({ top: document.querySelector('nav').offsetTop - 8, behavior: 'smooth' });
+    }
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem('kyushu_checklist_v1') || '{}');
+      const grid = document.getElementById('checklistGrid');
+      grid.innerHTML = defaultChecklist.map(item => {
+        const checked = !!saved[item.id];
+        return `
+          <label class="flex items-start gap-2.5 p-3 cursor-pointer transition ${checked ? 'bg-[#e1d0b0] opacity-70' : 'bg-[#fbf3e2]'}" style="border:3px solid ${checked ? '#7d6346' : '#6e4223'};">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)" class="mt-0.5 w-4 h-4 accent-[#8c4319] cursor-pointer" />
+            <span class="text-xs sm:text-sm ${checked ? 'line-through text-[#6b4b32]' : 'text-[#3a210f] font-medium'}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('checkedCount').textContent = Object.values(saved).filter(Boolean).length;
+      document.getElementById('totalCount').textContent = defaultChecklist.length;
+    }
+
+    function toggleCheck(id, isChecked) {
+      const saved = JSON.parse(localStorage.getItem('kyushu_checklist_v1') || '{}');
+      saved[id] = isChecked;
+      localStorage.setItem('kyushu_checklist_v1', JSON.stringify(saved));
+      renderChecklist();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderItinerary();
+      renderChecklist();
+    });
+  </script>
 </body>
 </html>
